@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PlatformIO / Arduino builds
+.pio/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Scope / logic analyzer raw captures (large) — keep exported CSV/PNG instead
+*.sr
+*.sal
