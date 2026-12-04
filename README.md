@@ -22,7 +22,7 @@ Discovery. Signal type on the 50-pin cable is not yet confirmed. See [docs/test-
 
 | Folder | Contents |
 |---|---|
-| `docs/` | Feasibility, test plan, wiring setup, MH20 head notes |
+| `docs/` | Feasibility, test plan, Phase 2 pin guide, wiring setup, MH20 head notes |
 | `hardware/` | Pinout log, equipment list, interface design |
 | `firmware/` | Scale counter / probe latch firmware (Teensy 4.1 planned) |
 | `software/` | 2.5D measurement software |

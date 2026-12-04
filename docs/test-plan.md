@@ -36,6 +36,8 @@ Phases 0–4 take about a weekend and cost under $300. Phase 5 is the first real
 
 ## Phase 2: Unpowered board inspection and pinout mapping
 
+Step-by-step field guide: [phase2-pin-guide.md](phase2-pin-guide.md)
+
 1. Pull the main board cover and photograph the board.
 2. Record IC part numbers near the cable and scale connectors.
    - 26LS31/AM26C31 or 26LS32 → RS-422 differential square waves (best case).
