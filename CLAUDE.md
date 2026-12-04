@@ -2,6 +2,8 @@
 
 This repo documents the Mitutoyo QM-353 CMM retrofit **as a step-by-step guide** in `docs/guide/`. The repo is **public**: no personal, financial, health or employer information.
 
+Source of truth: Ryan's private vault (RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`). `docs/guide/` and the reference docs here are generated from it by `_Tools/cmm_sync.py` in that repo. Don't hand-edit `docs/guide/` here — edit the vault notes, then run the sync with `--write` and push both repos. Firmware, software and logs live only here.
+
 Whenever a session works on this project (any progress, measurement, decision or problem):
 1. Pull first.
 2. Update the matching step file in `docs/guide/`: set its **Status**, tick pass criteria that were met, and add a dated row to **Results** (what was done, values measured, problems and fixes). Link any photos saved to `docs/guide/images/`.
