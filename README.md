@@ -2,6 +2,10 @@
 
 DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe interface and simple 2.5D measurement software, as an alternative to the ~$5k CMM-Manager retrofit.
 
+## Guide
+
+**Step-by-step build guide: [docs/guide/](docs/guide/README.md)** — one page per step with procedure, pass criteria and results.
+
 ## Status
 
 Discovery. Signal type on the 50-pin cable is not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).

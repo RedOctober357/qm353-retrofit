@@ -1,0 +1,12 @@
+# Rules for Claude in this repo
+
+This repo documents the Mitutoyo QM-353 CMM retrofit **as a step-by-step guide** in `docs/guide/`. The repo is **public**: no personal, financial, health or employer information.
+
+Whenever a session works on this project (any progress, measurement, decision or problem):
+1. Pull first.
+2. Update the matching step file in `docs/guide/`: set its **Status**, tick pass criteria that were met, and add a dated row to **Results** (what was done, values measured, problems and fixes). Link any photos saved to `docs/guide/images/`.
+3. Update the status column in `docs/guide/README.md` and the **Status** section of the top-level `README.md`.
+4. Put raw data in `logs/` and pin data in `hardware/pinout.md`.
+5. If the procedure turned out to be wrong or incomplete, fix the **Procedure** text so the guide stays reproducible for someone else.
+6. Commit and push with a message like `Guide: step 2 pinout results`.
+7. Then update Ryan's private vault (repo RedOctober357/claude-files, note `Strato Manufacturing/QM-353 CMM Retrofit.md`): the status line, the guide progress table, and a dated log line. Commit and push there too.
