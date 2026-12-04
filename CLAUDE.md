@@ -9,4 +9,4 @@ Whenever a session works on this project (any progress, measurement, decision or
 4. Put raw data in `logs/` and pin data in `hardware/pinout.md`.
 5. If the procedure turned out to be wrong or incomplete, fix the **Procedure** text so the guide stays reproducible for someone else.
 6. Commit and push with a message like `Guide: step 2 pinout results`.
-7. Then update Ryan's private vault (repo RedOctober357/claude-files, note `Strato Manufacturing/QM-353 CMM Retrofit.md`): the status line, the guide progress table, and a dated log line. Commit and push there too.
+7. Then update Ryan's private vault (repo RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`): mirror the same change into the matching note in `Steps/` (and `Reference/` if docs changed), then update the overview note's status line, progress table and log. Commit and push there too.
