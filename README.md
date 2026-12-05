@@ -8,18 +8,18 @@ DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe interface and
 
 ## Status
 
-Discovery. Signal type on the 50-pin cable is not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).
+Discovery. Steps 0–3 in progress, Step 4 started. The SIC-1 scale board powers up at 12 V / 0.24 A with +5 V present. Calibration floppy files are backed up in `data/calibration/00D030/`. Serial BD000030, Renishaw MH20 head, 36-pin Honda PCS-E36LMD cable connector with 26C31 RS-422 drivers. First scope look suggests the read heads are analog sin/cos (not yet confirmed).
 
 ## Machine
 
 | Item | Value |
 |---|---|
 | Model | Mitutoyo QM-353 (manual, air bearing) |
-| Serial | 00D030 |
+| Serial | BD000030 (nameplate); 00D030 in the MCOSMOS files |
 | Envelope | ~450 × 500 × 300 mm (from qmm353.ELE) |
 | Original software | MCOSMOS 3 |
 | Original interface | ISA counter card, QMM-300 series, 0x300 / IRQ5 |
-| Probe head | Renishaw MH20 (confirm MH20 vs MH20i) |
+| Probe head | Renishaw MH20 (confirmed, not MH20i) |
 | Probe | TP20 (confirm) |
 
 ## Layout

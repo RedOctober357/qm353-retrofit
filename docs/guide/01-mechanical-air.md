@@ -1,6 +1,6 @@
 # Step 1 — Mechanical and air check
 
-**Status:** ⬜ not started · **Time:** 2–3 h + 24 h soak · **Cost:** $30–80 (filter/regulator)
+**Status:** 🟨 in progress · **Time:** 2–3 h + 24 h soak · **Cost:** $30–80 (filter/regulator)
 
 [← Guide index](README.md)
 
@@ -26,6 +26,11 @@ Confirm the machine moves freely on clean air and the probe system works mechani
 7. Check TP20 module seating, stylus tightness, and that it re-seats after a deflection.
 8. Leave the machine powered off, air on (if recommended) or off, in the room for 24 h. Log room temperature morning and evening.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- Nothing in OpenCMM changes this step: it assumes a mechanically sound machine. A smooth full-travel move is also what its DRO will need.
+
 ## Record
 - Air pressure used
 - Any axis that sticks or binds
@@ -38,8 +43,8 @@ Confirm the machine moves freely on clean air and the probe system works mechani
 - [ ] Temperature stable within ~1–2 °C
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `01-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/01-mechanical-air/` as `01-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|
-| | |
+| 2026-12-05 | Air connected; Ryan reports all three axes move on air. Pressure, filtering, full-travel smoothness, probe reseat and the 24 h temperature soak not yet recorded. |

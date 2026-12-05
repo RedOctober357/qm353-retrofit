@@ -4,7 +4,7 @@ Technically feasible on a manual QM-353. Hardware is the easy part; software is 
 
 ## Signal chain
 
-- DPROCUST.FIL names the old ISA board a plain counter card, which suggests the 50-pin cable carries raw quadrature (A/B/Z per axis) plus a probe trigger.
+- DPROCUST.FIL names the old ISA board a plain counter card, which suggests the 36-pin cable carries raw quadrature (A/B/Z per axis) plus a probe trigger.
 - No power inlet has been found, so the read heads and probe circuit are likely powered from the PC card through the cable. The new interface may need to supply +5 V (possibly ±12 V).
 
 ## Interface options
