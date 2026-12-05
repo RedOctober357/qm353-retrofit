@@ -66,7 +66,7 @@ Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../openc
 ## Pass criteria
 - [x] Logic ICs see 4.75–5.25 V (TP22 = 5 V)
 - [x] Current in the expected range (0.238 A at 12 V)
-- [ ] Nothing gets hot
+- [x] Nothing gets hot
 
 ## Results
 _Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/03-power-up/` as `03-<description>.jpg` and link them here._
