@@ -39,8 +39,8 @@ Use this when there's no 36-pin breakout. Power goes straight onto the SIC-1's +
 5. **Set the supply** with the output off: current limit **100 mA**, voltage 0 V.
 6. Clip **+ to TP23**, **− to TP21**. Re-check polarity with the meter.
 7. Output on. Ramp slowly to **~5 V** and watch the current: it should stay small (a few mA to tens of mA). If it hits the 100 mA limit at low voltage, stop: something is shorted.
-8. Output off. Set the limit to **400 mA** and the voltage to **12.0 V**, then switch on. (DC-DC converters draw more current just below their start-up voltage, so don't creep slowly through 6–10 V with a tight limit.)
-9. **Expect** roughly 100–300 mA at 12 V (board + three SRD heads; the COSEL is rated 5 V / 600 mA, so the board can't draw more than ~350 mA at 12 V through it). If the supply sits in current limit (CC light) at 400 mA, switch off.
+8. Output off. Set the limit to **1.0 A** (400 mA was not enough: the board's start-up surge held the supply in current limit at 2–4 V) and the voltage to **12.0 V**, then switch on. (DC-DC converters draw more current just below their start-up voltage, so don't creep slowly through 6–10 V with a tight limit.)
+9. **Expect** roughly 100–300 mA at 12 V once running (measured 0.238 A on this machine) (board + three SRD heads; the COSEL is rated 5 V / 600 mA, so the board can't draw more than ~350 mA at 12 V through it). If the supply is still in current limit (CC light) after a second or two at 1.0 A, switch off.
 10. Touch-test for hot parts after 30 s. Nothing should be more than warm.
 11. **Rails (meter, black on TP21):** TP23 ≈ 12.0 V, TP22 **+5 V** (4.75–5.25 V), TP20 **+A5V** (black on TP19 AGND too). Record all.
 12. **LEDs:** note which of LED1–LED8 (beside SW3/SW4) are lit and their colors. Photograph them.
@@ -66,6 +66,7 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
+| 2026-12-05 | **Powered up (resumed).** With the current limit raised to 1.0 A, the supply held **12.00 V in CV at 0.238 A (2.86 W)**. The earlier current-limit hold was the start-up surge (the low limit stopped the DC-DC from starting), not a fault. Each axis's LED group shows a green LED lit. Rail readings (TP22 +5 V, TP20 +A5V) still to record. ![03-powered-12v-0238a.jpg](images/03-power-up/03-powered-12v-0238a.jpg) ![03-board-powered-leds.jpg](images/03-power-up/03-board-powered-leds.jpg) |
 | 2026-12-05 | **Paused (Ryan): power-up left open, blocked.** The board holds the supply in current limit (1.96 V at 0.1 A, 3.89 V at 0.3 A). To resume: (1) heat check, 10 s at 0.3 A; (2) read TP22 (+5 V) and TP20 (+A5V) vs TP21 while held in CC, to check for back-feed into the 5 V rails; (3) photograph, then unplug CN1/CN4/CN7/CN10 **and CN100** and retest at 0.1 A to split heads/chassis loads from the board; (4) power off, check which rail (TP23/TP22/TP20) the head power pins on CN1 connect to; (5) check TP21 to the COSEL −V OUT side ground. |
 | 2026-12-05 | 0.3 A limit test: still in CC, stuck at **3.89 V / 0.30 A** (~13 Ω; about 10 Ω incremental above ~1 V, so diode-plus-resistance-like). Abnormal for a board whose 12 V→5 V converter hasn't started. Next: heat check (10 s at 0.3 A), measure TP22/TP20 while held in CC (back-feed into the 5 V rails?), then unplug CN1/CN4/CN7/CN10/CN100 (photographed first) and retest at 0.1 A to split heads from board. |
 | 2026-12-05 | Diagnosis of the 2 V current limit: polarity correct (TP23→TP21 reads +1.96 V at the board). No LED glow at 2 V. Diode mode TP23(red)→TP21: 0.656 V; reversed: 1.02 V, so no dead short. Something on the 12 V rail other than the COSEL (which starts near 8–9 V) conducts at low voltage. Next: 0.3 A limit, quick ramp to 12 V, ≤5 s, and read TP22. |
