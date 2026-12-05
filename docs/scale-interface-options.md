@@ -21,6 +21,16 @@ Evidence from the Step 0 photos (board, not the scales themselves):
 
 No public pinout or schematic for the SIC-1, the MN181 or this scale head was found (Mitutoyo, Renishaw and forum searches, 2026-12-05).
 
+## The read heads: Mitutoyo SRD HEAD, part 908926
+
+Z head label (photo `00-z-read-head-srd`, 2026-12-05): Mitutoyo **SRD HEAD**, "10/10", part no. **908926**, S/N A006074, made in Japan. X and Y are probably the same part (to check).
+
+- "SRD" also appears in the board's PCB ID (UD1**SRD**ABS), so the SIC-1 is the matching interface for SRD heads.
+- No datasheet, signal spec or pinout is public. Sellers list it only as a "10/10 SRD reader head/encoder" for Mitutoyo CMMs (also the BHN506), with matching "10/10" glass scales sold separately (27.5", 31.5", 43.25"). "10/10" is not explained anywhere found.
+- Spares: about **$850 tested/used, $1,050 new** (metrologyparts.com, 2026-12-05; out of stock), and eBay listings from about $400. A useful fact: replacing a dead head is possible, but it costs more than the whole Pico interface.
+- The head is a compact block with a short cable, so it likely holds just the LED and photodiodes, maybe a preamp. That still fits the analog sin/cos hypothesis; nothing found says otherwise.
+- What would settle it: a scope on the CN7 pins (Step 4), or asking Mitutoyo or a used-parts dealer (metrologyparts.com sells tested heads, so they know how to test them) for the 908926 output signal and pinout.
+
 ## The 10-pin scale connectors (CN1 X, CN4 Y, CN7 Z)
 
 - White Molex-style 10-position headers. In the photo (`00-cn1-x-cn4-y-scale`) about **8 wires** are populated on X and Y (gray, black, green, yellow, blue, orange, red, brown on X), so 2 positions may be unused or shield.
@@ -88,6 +98,7 @@ Possible, but how hard depends on one fact that Step 4 settles: what the read he
 - Heidenhain EIB 700 / IK 220 (1 Vpp interfaces): https://heidenhain.com/products/signal-converters/computer-aided-measurement
 - US Digital QSB (single-ended or differential quadrature, 6 MHz, one axis): https://www.usdigital.com/products/QSB
 - LinuxCNC forum, analog linear encoders (Heidenhain EXE/IBV boxes; Arduino interpolation not recommended): https://forum.linuxcnc.org/27-driver-boards/34989-analog-linear-encoders
+- Mitutoyo 908926 SRD head listings: https://www.metrologyparts.com/mitutoyo-10-10-cmm-srd-reader-head-encoder-new-90-day-warranty-908926/ and https://www.ebay.com/itm/225744283586
 - OpenCMM (similar open-source retrofit, Pico 2 + Renishaw digital scales): https://github.com/jlsmachine/OpenCMM (see OpenCMM Review)
 
 Costs are rough 2026 estimates or third-party quotes; get real quotes before buying.
