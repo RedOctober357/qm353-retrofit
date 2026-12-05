@@ -17,6 +17,7 @@ Power the read heads from a bench supply without the original PC card, safely.
 - Nothing connected to the cable except the supply.
 
 ## Procedure
+0. Before anything: clear the wood-shaving-like debris from the cable tray (seen in Step 0 photos) and check every wire for chewing or rodent damage.
 1. Confirm the rail from Step 2: 5 V direct, higher if feeding a 7805/LM317 (often 9–15 V), or ±12 V if 78xx/79xx pairs (two channels in series, midpoint = GND).
 2. Supply output off; set 0–1 V and ~100 mA limit.
 3. Connect + to Vcc and − to GND on the breakout. Re-check polarity with the DMM.
