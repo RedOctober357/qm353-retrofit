@@ -1,6 +1,6 @@
 # Step 3 — Controlled power-up
 
-**Status:** ⬜ not started · **Time:** 1 h · **Cost:** $60–100 (bench supply)
+**Status:** 🟨 in progress · **Time:** 1 h · **Cost:** $60–100 (bench supply)
 
 [← Guide index](README.md)
 
@@ -66,4 +66,4 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
-| | |
+| 2026-12-05 | Pre-power checks (quick path, no breakout), using the FNIRSI 2C53T meter: TP23 (+12 V) to TP21 (GND) is not shorted, and TP21 beeps to chassis. COSEL input pins are under the module, so not checked directly. |
