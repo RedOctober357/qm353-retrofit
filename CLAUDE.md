@@ -13,5 +13,4 @@ Whenever a session works on this project (any progress, measurement, decision or
 6. Commit and push with a message like `Guide: step 2 pinout results`.
 7. Then update Ryan's private vault (repo RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`): mirror the same change into the matching note in `Steps/` (and `Reference/` if docs changed), then update the overview note's status line, progress table and log. Commit and push there too.
 
-## OpenCMM
-Check every step and decision against OpenCMM (github.com/jlsmachine/OpenCMM, GPL-3.0), a similar open-source retrofit. See `docs/opencmm-review.md` (if present) and each step's "OpenCMM check" section. Don't copy its code here without keeping GPL-3.0 terms; prefer linking or contributing upstream.
+Also check every plan and decision against the open-source OpenCMM retrofit (https://github.com/jlsmachine/OpenCMM): reuse its Pico 2 firmware, serial protocol and desktop app where sensible, and record deliberate differences in `docs/opencmm-review.md` (via the vault note). Each step page has an "OpenCMM check" section. Don't copy OpenCMM code here without keeping its GPL-3.0 terms.

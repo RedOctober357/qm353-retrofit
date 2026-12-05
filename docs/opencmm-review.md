@@ -35,6 +35,22 @@
 - **Probe latch timing.** MicroPython IRQ latency (tens of µs) is about 0.1–0.5 µm at 10 mm/s, acceptable for manual use. A Teensy hardware latch is tighter if needed.
 - **60 Hz stream** is fine for a DRO; hit points are latched separately, so this is OK.
 
+## Alignment with our plan (Ryan, 2026-12-05: keep OpenCMM in mind for every decision)
+
+| Area | OpenCMM | Our plan | Same or different, and why |
+|---|---|---|---|
+| Microcontroller | Pico 2 (RP2350), MicroPython | Pico 2 (was Teensy 4.1) | **Same.** Changed to match. Teensy kept only as a fallback if IRQ latch timing isn't good enough. |
+| Firmware and serial protocol | PIO 4× decoder, hard-IRQ probe latch, NDJSON `dro`/`hit`, `PING`/`ZERO`, 115200 baud | Start from it | **Same.** Lets the OpenCMM app run unchanged. |
+| Pin map | X GP2/3, Y GP6/7, Z GP10/11, probe GP14 | Same pins | **Same.** |
+| Scale signal input | A+/B+ single-ended into GPIO with pull-ups | AM26C32 receivers on A/B (and probe/reference) | **Different.** Our source is the SIC-1's 26C31 RS-422 outputs; receivers keep the noise immunity and keep 5 V differential levels off the Pico pins. |
+| Scales | Renishaw digital readheads, wired straight to the Pico | Mitutoyo heads, most likely analog, read through the SIC-1 | **Different (for now).** Revisit after Step 4: if the heads are digital, drop the SIC-1 and wire them like OpenCMM. |
+| Scale power | USB VBUS 5 V | Separate current-limited 12 V supply for the SIC-1 | **Different.** The SIC-1 needs 12 V (COSEL 12→5 V converter). |
+| Reference marks | Not used | Capture if the SIC-1 outputs them | **Addition.** Needed for a repeatable machine zero and an error map; offer upstream. |
+| Desktop software | OpenCMM Studio (Qt/OCCT, Windows) | Use it (Step 7) | **Same.** Replaces most of our own 2.5D software plan. |
+| Error compensation | None | Add (decode `CMMCOMP.DAT` or refit) | **Addition.** The QM-353 had a Mitutoyo error map; offer upstream. |
+| Machine definition | `.cmm` package (JSON + STEP + DMIS `.chf`) | Make `QM-353.cmm` | **Same.** |
+| License | GPL-3.0-or-later | Keep copied code GPL with notices; prefer contributing upstream | Required by the license. |
+
 ## License note
 
 GPL-3.0-or-later. Using it as-is or modifying it privately is unrestricted. Copying its code into the public `qm353-retrofit` repo (or shipping it in a product) means that code must stay GPL-3.0 and keep the copyright notices. Linking to it or contributing upstream avoids mixing licenses. Ideas and protocols (not copied code) can be reused freely.
