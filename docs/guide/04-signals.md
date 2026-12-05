@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 4
+status: done
+updated: 2026-12-05
+---
 # Step 4 — Signal characterization
 
 **Status:** ✅ done · **Time:** 2–4 h · **Cost:** $100–500 (scope) + $15 (logic analyzer)
 
-[← Guide index](README.md)
+[← 03 Power-Up](03-power-up.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [05 Counter and DRO →](05-counter-dro.md)
 
 **Read first:** [Scale Interface Options](../scale-interface-options.md) and [OpenCMM Review](../opencmm-review.md). This step decides whether a Pico can read the scales directly (as OpenCMM does with digital scales) or must read the SIC-1's RS-422 output.
 

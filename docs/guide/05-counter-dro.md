@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 5
+status: not-started
+updated: 2026-12-05
+---
 # Step 5 — Prototype counter and DRO
 
 **Status:** ⬜ not started · **Time:** 20–40 h · **Cost:** ~$100
 
-[← Guide index](README.md)
+[← 04 Signals](04-signals.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [06 Accuracy Baseline →](06-accuracy.md)
 
 **Read first:** [Scale Interface Options](../scale-interface-options.md) (keep the SIC-1 or read the scales directly) and [OpenCMM Review](../opencmm-review.md) (Pico 2 firmware and software to reuse).
 
@@ -104,7 +111,7 @@ SIC-1 (12 V from bench supply)            Receiver board                        
 Set the buck converter to 5.0 V *before* connecting it. Buck 5 V → Schottky diode (anode) → diode cathode → Pico **VSYS (pin 39)**; buck GND → Pico GND. The diode lets USB and the buck be connected at the same time without back-feeding each other. Buck input comes from the same 12 V that feeds the SIC-1 (TP23/TP21 for now).
 
 ### Future: wireless (Pico 2 W)
-Decided 2026-12-05: buy the Pico 2 W instead of the Pico 2 so wireless stays an option. Plan: get everything working over USB first with OpenCMM's firmware unchanged, then add wireless.
+Recommended 2026-12-05 after Ryan asked about the Pico 2 W: buy the W instead of the Pico 2 so wireless stays an option (confirm when ordering). Plan: get everything working over USB first with OpenCMM's firmware unchanged, then add wireless.
 - The W's radio uses internal pins (GP23, GP24, GP25, GP29), none of which are in our pin map, so the wiring above doesn't change. OpenCMM's firmware doesn't use the onboard LED, so nothing in it collides with the radio.
 - OpenCMM Studio only talks to a serial (COM) port (checked 2026-12-05: `PicoSerialController` uses QSerialPort, no network code). Two ways to go wireless: (1) the Pico serves the same NDJSON stream over TCP on Wi-Fi and a virtual COM port bridge on the PC (e.g. com0com + hub4com, or a commercial "serial over TCP" driver) makes it look like a COM port; or (2) add a TCP option to OpenCMM's app and offer it upstream.
 - Accuracy isn't affected: the probe hit latches the X/Y/Z counts on the Pico itself, and only the result is sent. Wireless only adds delay to the live DRO display.

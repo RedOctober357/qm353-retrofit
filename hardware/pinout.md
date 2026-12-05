@@ -1,3 +1,9 @@
+---
+tags: [cmm, reference]
+type: reference
+status: current
+updated: 2026-12-05
+---
 # 36-Pin Cable Pinout Log
 
 Fill in during Phase 2 (unpowered continuity) and Phase 4 (scope). Mark untraced pins `?`.

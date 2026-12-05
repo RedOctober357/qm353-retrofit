@@ -1,4 +1,12 @@
+---
+tags: [cmm, reference]
+type: reference
+status: superseded
+updated: 2026-12-05
+---
 # Test Wiring Setup
+
+> **Superseded (2026-12-05):** kept for history. The current procedure is in Steps 3 and 5 ([Step 5](guide/05-counter-dro.md)). Current facts: [Hardware Facts](hardware-facts.md).
 
 ```
  Bench supply            36-pin breakout                       CMM main board

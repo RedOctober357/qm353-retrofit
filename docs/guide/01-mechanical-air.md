@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 1
+status: in-progress
+updated: 2026-12-05
+---
 # Step 1 — Mechanical and air check
 
 **Status:** 🟨 in progress · **Time:** 2–3 h + 24 h soak · **Cost:** $30–80 (filter/regulator)
 
-[← Guide index](README.md)
+[← 00 Inventory](00-inventory.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [02 Pinout Map →](02-pinout.md)
 
 ## Goal
 Confirm the machine moves freely on clean air and the probe system works mechanically.

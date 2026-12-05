@@ -1,45 +1,42 @@
 # QM-353 CMM Retrofit
 
-DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe interface and simple 2.5D measurement software, as an alternative to the ~$5k CMM-Manager retrofit.
+DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe reader (Raspberry Pi Pico 2 W running [OpenCMM](https://github.com/jlsmachine/OpenCMM)'s firmware) behind the machine's own SIC-1 scale board, and OpenCMM's desktop software, as an alternative to the ~$5k CMM-Manager retrofit.
 
-## Guide
+## Start here
 
-**Step-by-step build guide: [docs/guide/](docs/guide/README.md)** — one page per step with procedure, pass criteria and results.
+| If you want… | Read |
+|---|---|
+| Where the project stands, next actions, open questions | **[docs/current-state.md](docs/current-state.md)** |
+| The build guide, one page per step | [docs/guide/](docs/guide/README.md) |
+| Verified machine and board facts (test points, pins, power) | [docs/hardware-facts.md](docs/hardware-facts.md) |
+| Every decision and why | [docs/decisions.md](docs/decisions.md) |
+| What we reuse from OpenCMM and where we differ | [docs/opencmm-review.md](docs/opencmm-review.md) |
+| Dated work log | [docs/log.md](docs/log.md) |
 
 ## Status
 
-Discovery. Steps 0–3 in progress, Step 4 done; next is ordering the Step 5 reader parts (Pico 2 + AM26LV32). The SIC-1 scale board powers up at 12 V / 0.24 A with +5 V present. Calibration floppy files are backed up in `data/calibration/00D030/`. Serial BD000030, Renishaw MH20 head, 36-pin Honda PCS-E36LMD cable connector with 26C31 RS-422 drivers. Scope confirms the read heads are analog sin/cos (TP5 = X: ~1.76 Vpp sine), interpolated by the SIC-1.
-
-## Machine
-
-| Item | Value |
-|---|---|
-| Model | Mitutoyo QM-353 (manual, air bearing) |
-| Serial | BD000030 (nameplate); 00D030 in the MCOSMOS files |
-| Envelope | ~450 × 500 × 300 mm (from qmm353.ELE) |
-| Original software | MCOSMOS 3 |
-| Original interface | ISA counter card, QMM-300 series, 0x300 / IRQ5 |
-| Probe head | Renishaw MH20 (confirmed, not MH20i) |
-| Probe | TP20 (confirm) |
+Steps 0–3 in progress, Step 4 done. The SIC-1 board powers up (12.00 V, 0.238 A, +5 V present) and the read heads are confirmed **analog sin/cos**, so the SIC-1 stays as the interpolator. Next: map the original cable plug (Step 2) and order the Step 5 reader parts (Pico 2 W + 3× AM26LV32E). Details in [docs/current-state.md](docs/current-state.md).
 
 ## Layout
 
-| Folder | Contents |
-|---|---|
-| `docs/` | Feasibility, test plan, Phase 2 pin guide, wiring setup, MH20 head notes |
-| `hardware/` | Pinout log, equipment list, interface design |
-| `firmware/` | Scale counter / probe latch firmware (Teensy 4.1 planned) |
-| `software/` | 2.5D measurement software |
-| `data/calibration/` | Recovered Mitutoyo calibration and compensation files |
-| `logs/` | Signal and accuracy test results |
+| Path | Contents | Edited where |
+|---|---|---|
+| `docs/current-state.md` | Status, next actions, open questions | Generated from the vault |
+| `docs/guide/` | Step pages 0–7 and their photos (`images/NN-step/`) | Generated from the vault |
+| `docs/hardware-facts.md`, `docs/decisions.md`, `docs/log.md` | Facts, decisions, log | Generated from the vault |
+| `docs/opencmm-review.md`, `docs/scale-interface-options.md`, `docs/mh20-head.md` | Current reference | Generated from the vault |
+| `docs/feasibility.md` | Original study (historical) | Generated from the vault |
+| `docs/test-plan.md`, `docs/phase2-pin-guide.md`, `docs/wiring-setup.md` | Superseded by the step pages, kept for history | Generated from the vault |
+| `hardware/pinout.md` | 36-pin cable map (fill-in) | Generated from the vault |
+| `data/calibration/` | Recovered Mitutoyo calibration and compensation files | Here |
+| `firmware/`, `software/`, `logs/` | Firmware notes, software, raw test data | Here |
 
-## Decision gate
+Every generated Markdown file starts with YAML frontmatter: `tags`, `type` (state / step / reference / log), `status`, `updated` (and `step` on step pages).
 
-Build the DIY software only if:
+## Machine (summary)
 
-- Signals are quadrature (TTL or RS-422) and the probe trigger is readable.
-- All 3 axes count cleanly with no missed counts over a full-travel round trip.
-- Raw length error is within ~2× machine spec over ~150 mm, with or without the error map.
-- Sunk cost through Phase 5 stays under ~$300 and 40–60 h.
+Mitutoyo QM-353, manual, air bearing · serial BD000030 (00D030 in the MCOSMOS files) · Renishaw MH20 head · SIC-1 scale board with 26C31 RS-422 outputs on a 36-pin Honda PCS-E36LMD. Full table in [docs/hardware-facts.md](docs/hardware-facts.md).
 
-Otherwise, buy CMM-Manager.
+## License note
+
+OpenCMM is GPL-3.0-or-later. Any OpenCMM code copied here keeps its license and notices.

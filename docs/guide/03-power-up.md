@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 3
+status: in-progress
+updated: 2026-12-05
+---
 # Step 3 — Controlled power-up
 
 **Status:** 🟨 in progress · **Time:** 1 h · **Cost:** $60–100 (bench supply)
 
-[← Guide index](README.md)
+[← 02 Pinout Map](02-pinout.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [04 Signals →](04-signals.md)
 
 ## Goal
 Power the read heads from a bench supply without the original PC card, safely.

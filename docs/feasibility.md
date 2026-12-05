@@ -1,4 +1,12 @@
+---
+tags: [cmm, reference]
+type: reference
+status: historical
+updated: 2026-12-05
+---
 # Feasibility
+
+> **Historical (written 2026-10, before hands-on work):** the estimates and the error-map notes still apply. Since then the heads proved analog (keep the SIC-1) and the reader moved from Teensy to Pico 2 + OpenCMM. See [Decisions](decisions.md) and [Current State](current-state.md).
 
 Technically feasible on a manual QM-353. Hardware is the easy part; software is where the hours go; the error map decides whether accuracy is acceptable.
 

@@ -1,16 +1,19 @@
 # Rules for Claude in this repo
 
-This repo documents the Mitutoyo QM-353 CMM retrofit **as a step-by-step guide** in `docs/guide/`. The repo is **public**: no personal, financial, health or employer information.
+This repo documents the Mitutoyo QM-353 CMM retrofit. It is **public**: no personal, financial, health or employer information.
 
-Source of truth: Ryan's private vault (RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`). `docs/guide/` and the reference docs here are generated from it by `_Tools/cmm_sync.py` in that repo. Don't hand-edit `docs/guide/` here — edit the vault notes, then run the sync with `--write` and push both repos. Firmware, software and logs live only here.
+**Start every session with [docs/current-state.md](docs/current-state.md)**, then read only the step page or reference doc the task needs.
 
-Whenever a session works on this project (any progress, measurement, decision or problem):
-1. Pull first.
-2. Update the matching step file in `docs/guide/`: set its **Status**, tick pass criteria that were met, and add a dated row to **Results** (what was done, values measured, problems and fixes). Link any photos saved to `docs/guide/images/`.
-3. Update the status column in `docs/guide/README.md` and the **Status** section of the top-level `README.md`.
-4. Put raw data in `logs/` and pin data in `hardware/pinout.md`.
-5. If the procedure turned out to be wrong or incomplete, fix the **Procedure** text so the guide stays reproducible for someone else.
-6. Commit and push with a message like `Guide: step 2 pinout results`.
-7. Then update Ryan's private vault (repo RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`): mirror the same change into the matching note in `Steps/` (and `Reference/` if docs changed), then update the overview note's status line, progress table and log. Commit and push there too.
+## Where things are edited
+- **Source of truth:** Ryan's private vault (RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`). Everything under `docs/` and `hardware/pinout.md` is generated from it by `_Tools/cmm_sync.py` in that repo (mapping is in the script's docstring). **Don't hand-edit those files here**: edit the vault note, run `python3 _Tools/cmm_sync.py <vault> <this repo> --write`, check it reports `in sync`, and push both repos.
+- **Edited here only:** `data/`, `firmware/`, `software/`, `logs/`, `README.md`, this file, and `docs/guide/README.md` (except its status column, which the sync sets).
 
-Also check every plan and decision against the open-source OpenCMM retrofit (https://github.com/jlsmachine/OpenCMM): reuse its Pico 2 firmware, serial protocol and desktop app where sensible, and record deliberate differences in `docs/opencmm-review.md` (via the vault note). Each step page has an "OpenCMM check" section. Don't copy OpenCMM code here without keeping its GPL-3.0 terms.
+## Whenever a session works on the project (progress, measurement, decision or problem)
+1. Pull both repos. Run the sync without `--write` first to catch Obsidian edits not yet mirrored.
+2. In the vault: update the step note (`status:` frontmatter, ticked pass criteria, a dated **Results** row, photos under `images/NN-step/`), and fix the **Procedure** if it was wrong so the guide stays reproducible.
+3. Update `Current State` (status table, next actions, open questions) and add an entry at the top of `Log`. Add to `Reference/Decisions` or `Reference/Hardware Facts` when something is decided or confirmed.
+4. Raw data goes in `logs/` here.
+5. Sync, then update the **Status** paragraph in `README.md` here. Commit and push both repos (`Guide: step 2 pinout results`).
+
+## OpenCMM
+Check every plan and decision against https://github.com/jlsmachine/OpenCMM: reuse its Pico 2 firmware, serial protocol and desktop app where sensible, and record deliberate differences in the vault's `Reference/OpenCMM Review` (→ `docs/opencmm-review.md`). Each step page has an "OpenCMM check" section. Don't copy OpenCMM code here without keeping its GPL-3.0 terms.

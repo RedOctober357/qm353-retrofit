@@ -1,3 +1,9 @@
+---
+tags: [cmm, reference]
+type: reference
+status: current
+updated: 2026-12-05
+---
 # MH20 Head – Software Requirements
 
 Nothing to program on the MH20 itself: it's purely manual (no motors, encoders or electronics) and passes the TP20 trigger through. The software tracks which orientation is in use and applies the right tip offset.
