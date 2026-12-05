@@ -27,12 +27,16 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 | 4 | SOIC-16 to DIP adapter boards | Lets the receivers go on a breadboard | ~$1 each |
 | 12 | 120 Ω resistors (1/4 W) | RS-422 line termination at each receiver input pair | pennies |
 | 8 | 0.1 µF ceramic capacitors | Decoupling at each receiver | pennies |
-| 1 | **Honda PCS-E36 mating plug + cover**: [PCS-E36FS](https://www.findchips.com/detail/pcs-e36fs/Honda-Tsushin-Kogyo-Co-Ltd) solder plug with a PCS-E36L… cover/shell (check the mate against the board's PCS-E36LMD with the seller before ordering), or the original 36-pin PC cable if it is still around | Connects to the SIC-1 without cutting anything | $10–30 |
+| 0–1 | **Optional:** spare Honda **PCS-E36FA** plug (the same part as the original PC cable's plug). Not needed: the original cable and its PCS-E36FA plug are available (photo below), so reuse that plug or tap the cable. | Spare only | $10–30 |
 | 1 | Breadboard + jumper wires, or perfboard | Prototype | $10–15 |
 | 1 | USB cable (data, not charge-only) | Pico to PC | — |
 | — | 12 V supply | Bench supply for now; a 12 V 1 A DIN supply later | — |
 
-Total roughly **$50–90** without the supply. The 36-pin connector is the only uncertain part: confirm the mate before ordering.
+Total roughly **$40–60** without the supply or a spare plug.
+
+**Original PC cable (2026-12-05):** the plug on the original cable is a **Honda PCS-E36FA** with solder cups and a shielded cable (foil/braid clamped in the shell). Reuse it: open the shell and either solder the receiver wiring to the cut cable end or tap the cups. Only the populated cups carry signals, so note which cup numbers have wires; that narrows the Step 2 pin mapping to those pins.
+
+![05-pc-cable-plug-pcs-e36fa.jpg](images/05-counter-dro/05-pc-cable-plug-pcs-e36fa.jpg)
 
 ## Safety
 - Supply scale power from the rail confirmed in Step 3, with current limit.
