@@ -33,7 +33,7 @@ Z head label (photo `00-z-read-head-srd`, 2026-12-05): Mitutoyo **SRD HEAD**, "1
 
 **Update 2026-12-05:** Ryan found that Google's AI answer describes the 908926 as an analog sinusoidal (1 Vpp-style) quadrature head. Recorded as **likely analog 1 Vpp (unverified, per Google AI; no datasheet)**. It matches the board evidence. Confirm level and pitch with the Step 4 scope check before buying anything.
 
-**First scope look 2026-12-05 (Step 4):** TP5 showed sine-like waves, ~1.58 Vpp on a ~2 V DC offset, but Ryan found the trace erratic: tapping the CMM made it jump. **Likely analog, not yet confirmed**, pending a steady-motion test (see Step 4 Results).
+**First scope look 2026-12-05 (Step 4):** TP5 showed sine-like waves, ~1.58 Vpp on a ~2 V DC offset, but Ryan found the trace erratic: tapping the CMM made it jump. **Likely analog, not yet confirmed**, pending a steady-motion test (see Step 4 Results). Later the same night, TP5 at 5 ms/div during motion showed a smooth ~840 mVpp swing around ~2.5 V with no square edges: strong evidence of analog sin/cos.
 
 ## If the heads are analog: three ways forward
 
