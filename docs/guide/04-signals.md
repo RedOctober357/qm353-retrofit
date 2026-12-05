@@ -28,6 +28,23 @@ Confirm the scale signal type, resolution and probe trigger. This decides DIY vs
 7. Resolution: move a known distance; decoded counts (4×) ÷ distance = counts/mm. Expect ~0.5 µm/count — confirm with Mitutoyo's answer from Step 0.
 8. Save scope screenshots to `docs/guide/images/04-signals/` and captures to `logs/`.
 
+### QM-353 quick scope check (2-channel handheld, no breakout)
+For a 2-channel battery scope such as the FNIRSI 2C53T. The SIC-1 is powered as in Step 3's quick path.
+
+**Air must be on before any axis moves.** If there's no filtered air yet, do only step 4 below (static levels) and stop.
+
+1. **Scope setup:** probes on ×10 (and the scope set to ×10), DC coupling, **1 V/div**, timebase **2 ms/div**, auto trigger, rising edge on CH1. Both ground clips on **TP21 (GND)**. Keep the scope on battery, not on its USB charger.
+2. **CH1 → TP5 (A), CH2 → TP4 (B).** These are the A/B test points for one axis, probably X (next to VR1–VR5). Confirm by which axis makes them move.
+3. With air on, **creep that axis slowly by hand** (fine feed if it has one).
+4. **Static first:** with the axis still, note each channel's DC level. Then move a little and see if it changes.
+5. **Read the waveform:**
+   - **Sine:** smooth, rounded waves sitting on a DC offset (often ~2.5 V, about 0.5–1 Vpp), A and B 90° apart. → **analog heads**: the SIC-1 is interpolating.
+   - **Square:** sharp 0 → 5 V (or 0 → 3.3 V) steps, A and B a quarter period apart. → digital heads.
+   - The frequency should rise as you move faster, and the A/B order should flip when you reverse.
+6. Repeat on the other axes: **TP10/TP11** and **TP16/TP17** (B/A). Note which axis each pair belongs to.
+7. **Raw head wires (optional, careful):** at CN1 (X), back-probe one wire at a time with a sharp probe tip; don't bridge pins. First measure each pin's DC level with the meter and mark which are +5 V and GND. Then scope the others while creeping X.
+8. **Record:** for each axis, the test-point pair, shape (sine/square), amplitude, DC offset, A/B phase and direction. Photograph or save a screenshot of each. Note the axis speed if you can.
+
 ## OpenCMM check
 Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
 

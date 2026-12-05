@@ -26,6 +26,26 @@ Power the read heads from a bench supply without the original PC card, safely.
 6. At target voltage, verify 4.75–5.25 V at the IC supply pins. Feel for hot parts.
 7. Log voltage and steady current.
 
+### QM-353 quick path: power the SIC-1 at its test points (no breakout)
+Use this when there's no 36-pin breakout. Power goes straight onto the SIC-1's +12 V and GND test points, and the board makes its own +5 V. Nothing is plugged into the 36-pin Honda connector's far end.
+
+1. **Debris check.** Machine unplugged. Vacuum or pick out the shavings in the cable tray, then look along every cable (CN1/CN4/CN7/CN10/CN100 and the green/yellow grounds) for chewed insulation or bare copper. Stop if you find damage.
+2. **Record the settings** before touching anything: photograph the DS1 DIP switch, jumpers J11–J16 and SW3/SW4 up close. Don't change them.
+3. **Check the PC cable end** is not plugged into anything.
+4. **Continuity (meter, power off):**
+   - TP23 (+12 V) to the COSEL ZUS3 1205 **+V IN** pin → should beep.
+   - TP21 (GND) to the COSEL **−V IN** pin and to chassis/screw → should beep.
+   - Resistance TP23 → TP21: should **not** be near 0 Ω (a few hundred Ω or more, or rising as caps charge). Near 0 Ω = short, stop.
+5. **Set the supply** with the output off: current limit **100 mA**, voltage 0 V.
+6. Clip **+ to TP23**, **− to TP21**. Re-check polarity with the meter.
+7. Output on. Ramp slowly to **~5 V** and watch the current: it should stay small (a few mA to tens of mA). If it hits the 100 mA limit at low voltage, stop: something is shorted.
+8. Output off. Set the limit to **400 mA** and the voltage to **12.0 V**, then switch on. (DC-DC converters draw more current just below their start-up voltage, so don't creep slowly through 6–10 V with a tight limit.)
+9. **Expect** roughly 100–300 mA at 12 V (board + three SRD heads; the COSEL is rated 5 V / 600 mA, so the board can't draw more than ~350 mA at 12 V through it). If the supply sits in current limit (CC light) at 400 mA, switch off.
+10. Touch-test for hot parts after 30 s. Nothing should be more than warm.
+11. **Rails (meter, black on TP21):** TP23 ≈ 12.0 V, TP22 **+5 V** (4.75–5.25 V), TP20 **+A5V** (black on TP19 AGND too). Record all.
+12. **LEDs:** note which of LED1–LED8 (beside SW3/SW4) are lit and their colors. Photograph them.
+13. Log voltage, current, rails and LEDs in Results.
+
 ## OpenCMM check
 Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
 
