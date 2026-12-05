@@ -24,6 +24,12 @@ Measure how accurate the machine is with the new interface, before and after the
 5. Compute E = measured − calibrated; plot vs length per orientation (`logs/accuracy-log.csv`).
 6. Repeat 2–5 with the error map applied (decoded CMMCOMP.DAT or 21-parameter refit).
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- OpenCMM includes master-ball stylus qualification (effective radius) and least-squares fits, so use it for steps 1–2 here if it is running by then.
+- OpenCMM has **no geometric error compensation**. Measure the raw baseline first; the `CMMCOMP.DAT` map or a 21-parameter refit would have to be added on top of OpenCMM.
+
 ## Record
 - Sphere repeatability
 - E vs length per orientation, raw and mapped

@@ -26,6 +26,13 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 4. PC (`software/`): simple XYZ DRO in mm + latched point log.
 5. Run the acceptance checks below and log them in `logs/`.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- OpenCMM's firmware (Pico 2, MicroPython, one PIO quadrature decoder per axis, probe IRQ latch) does what this step describes. Its NDJSON serial protocol (`dro`/`hit` messages, `PING`/`ZERO`) is what its desktop app expects.
+- If we build our own firmware (Pico 2 or Teensy), it should speak the same protocol so OpenCMM's software works with it unchanged.
+- Add what OpenCMM lacks: AM26C32 differential receivers, a separate 12 V supply for the SIC-1, and Z/reference handling if Step 4 finds it.
+
 ## Record
 - Wiring diagram (photo + `hardware/`)
 - Firmware version/commit

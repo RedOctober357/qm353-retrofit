@@ -12,3 +12,6 @@ Whenever a session works on this project (any progress, measurement, decision or
 5. If the procedure turned out to be wrong or incomplete, fix the **Procedure** text so the guide stays reproducible for someone else.
 6. Commit and push with a message like `Guide: step 2 pinout results`.
 7. Then update Ryan's private vault (repo RedOctober357/claude-files, folder `QM-353 CMM Retrofit/`): mirror the same change into the matching note in `Steps/` (and `Reference/` if docs changed), then update the overview note's status line, progress table and log. Commit and push there too.
+
+## OpenCMM
+Check every step and decision against OpenCMM (github.com/jlsmachine/OpenCMM, GPL-3.0), a similar open-source retrofit. See `docs/opencmm-review.md` (if present) and each step's "OpenCMM check" section. Don't copy its code here without keeping GPL-3.0 terms; prefer linking or contributing upstream.

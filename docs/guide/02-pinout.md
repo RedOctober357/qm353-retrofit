@@ -30,6 +30,13 @@ Find out what the 36-pin cable carries without powering anything. The ICs near t
    - Probe line → probe connector
 5. Fill in `hardware/pinout.md` (mark unknowns `?`) and the Board ICs table.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- Map the pins with OpenCMM's inputs in mind: **A and B for each axis plus the probe** are all it needs (Pico GP2/3 = X, GP6/7 = Y, GP10/11 = Z, GP14 = probe). Find both the + and − line of each RS-422 pair: we'll use AM26C32 receivers rather than OpenCMM's single-ended A+/B+ wiring.
+- Note whether a Z (index/reference) line exists. OpenCMM ignores reference marks, but we'll want them for homing and any error map.
+- Find how the probe (CN10, TF) reaches the cable, and whether it's a plain contact or driven by a 26C31. OpenCMM expects a normally closed contact to GND.
+
 ## Record
 - Every IC part number near the connectors
 - Pin → net map in `hardware/pinout.md`

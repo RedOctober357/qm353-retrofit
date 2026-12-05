@@ -26,6 +26,12 @@ Usable shop software: align, measure features, report pass/fail.
 8. Touchscreen UI + foot switch.
 9. Validate fits (ISO 10360-6 style) and the machine (gauge blocks, ring, sphere).
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- **Try OpenCMM before writing software.** It already covers most of this step (fits, alignments, sphere qualification, pass/fail reports, DMIS, CAD import) and goes further. The remaining work becomes: a QM-353 machine package, MH20 tip-angle handling, error compensation, and testing. Contribute those upstream where possible.
+- License: OpenCMM is GPL-3.0. Link to it or contribute upstream instead of copying its code into the public repo.
+
 ## Record
 - Version, validation results
 

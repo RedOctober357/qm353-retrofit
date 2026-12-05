@@ -25,6 +25,13 @@ Confirm the scale signal type, resolution and probe trigger. This decides DIY vs
 6. Resolution: move a known distance; decoded counts (4×) ÷ distance = counts/mm. Expect ~0.5 µm/count — confirm with Mitutoyo's answer from Step 0.
 7. Save scope screenshots to `docs/guide/images/04-signals/` and captures to `logs/`.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- Confirm the counts per mm against OpenCMM's 0.0005 mm/count (4× decoding). If it differs, the machine package and firmware scale must change.
+- Check the A/B edge rate at the fastest hand move. OpenCMM's PIO decoder samples continuously, so it has plenty of margin, but record the number.
+- Record the probe signal's idle level and trigger edge, so it can be matched to OpenCMM's probe input (idle closed, trigger = open).
+
 ## Record
 - Signal type per axis (TTL / RS-422 / 1 Vpp / serial)
 - Counts per mm per axis
