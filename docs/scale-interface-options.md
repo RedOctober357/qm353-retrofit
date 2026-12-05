@@ -99,7 +99,7 @@ Possible, but how hard depends on one fact that Step 4 settles: what the read he
 | Risk | Low; factory trim kept | Low | High; must reverse-engineer head power, levels and pinout and redo the trim |
 | Time | Days | Days | Weeks |
 
-**How to find out before buying anything:** power the SIC-1 from a current-limited 12 V supply (Step 3), then scope TP4/TP5 (X A/B) and the CN1 pins while moving X slowly (Step 4). Clean sine waves at the test points mean Case 2; square waves on the CN1 pins mean Case 1. Also measure the supply voltage and current on the CN1 power pins. This uses the SIC-1 as a test fixture, so keep it intact either way.
+**How to find out before buying anything:** power the SIC-1 from a current-limited 12 V supply (Step 3), then scope the A/B test points (TP4/TP5, TP10/11, TP16/17; axis mapping to confirm) and the CN1/CN4/CN7 pins while moving X slowly (Step 4). Clean sine waves at the test points mean Case 2; square waves on the CN1 pins mean Case 1. Also measure the supply voltage and current on the CN1 power pins. This uses the SIC-1 as a test fixture, so keep it intact either way.
 
 ## Recommendation
 
