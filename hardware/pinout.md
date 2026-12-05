@@ -4,7 +4,7 @@ Fill in during Phase 2 (unpowered continuity) and Phase 4 (scope). Mark untraced
 
 Connector: 50-pin Centronics (SCSI-1 style), CMM side.
 
-> **Update 2026-12-05 (Step 0 photos):** the connector on the CMM's scale board (SIC-1 / UD1SRDABS) is a **50-pin SCSI** (Ryan confirmed), stamped Honda PCS-E…LMD. The case port is a screw-locked high-density (half-pitch, SCSI-2 style) shell rather than a Centronics bail-lock, so match the breakout to it. Board connectors: CN1 X scale, CN4 Y scale, CN7 Z scale, CN10 TF (probe), CN100 cable to the chassis. Power test points: TP22 +5 V, TP21 GND, TP23 +12 V (COSEL ZUS3 1205, 12 V in → 5 V out), so the board likely takes +12 V over the PC cable.
+> **Update 2026-12-05 (Step 0 photos):** the connector on the CMM's scale board (SIC-1 / UD1SRDABS) is a **50-pin SCSI** (Ryan confirmed), stamped Honda PCS-E…LMD. The case port is a screw-locked high-density (half-pitch, SCSI-2 style) shell rather than a Centronics bail-lock, so match the breakout to it. Board connectors: CN1 X scale, CN4 Y scale, CN7 Z scale, CN10 TF (probe), CN100 cable to the chassis. Power test points: TP22 +5 V, TP21 GND, TP23 +12 V (COSEL ZUS3 1205, 12 V in → 5 V out), so the board likely takes +12 V over the PC cable. Line drivers at the connector: U17/U18/U19 = TI 26C31 (RS-422). Trace each 26C31 output pin (pins 2/3, 6/5, 10/11, 14/13 = 1Y/1Z … 4Y/4Z) to the 50-pin connector; Vcc is pin 16, GND pin 8.
 
 | Pin | Board net / IC pin | Function | Level | Notes |
 |---|---|---|---|---|

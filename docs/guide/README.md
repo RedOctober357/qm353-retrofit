@@ -8,7 +8,7 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⛔ stopped at ga
 |---|---|---|---|---|
 | 0 | [Inventory and documentation](00-inventory.md) | 1–2 h | $0 | 🟨 |
 | 1 | [Mechanical and air check](01-mechanical-air.md) | 2–3 h + 24 h soak | $30–80 (filter/regulator) | ⬜ |
-| 2 | [Unpowered board inspection and pinout map](02-pinout.md) | 3–5 h | $25–40 (breakout) | ⬜ |
+| 2 | [Unpowered board inspection and pinout map](02-pinout.md) | 3–5 h | $25–40 (breakout) | 🟨 |
 | 3 | [Controlled power-up](03-power-up.md) | 1 h | $60–100 (bench supply) | ⬜ |
 | 4 | [Signal characterization](04-signals.md) | 2–4 h | $100–500 (scope) + $15 (logic analyzer) | ⬜ |
 | 5 | [Prototype counter and DRO](05-counter-dro.md) | 20–40 h | ~$100 | ⬜ |
