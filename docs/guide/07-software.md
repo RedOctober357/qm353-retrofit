@@ -4,6 +4,8 @@
 
 [← Guide index](README.md)
 
+**Plan (Ryan, 2026-12-05): build on OpenCMM rather than writing software from scratch.** See [OpenCMM Review](../opencmm-review.md). OpenCMM already has sphere qualification, point/line/plane/circle/cylinder/slot fits, 3-2-1 and best-fit alignment, GD&T, DMIS 5.3 and PDF/CSV/QIF reports. This step becomes: configure, validate, and add what's missing for the QM-353 (error map from `CMMCOMP.DAT`, MH20 tip library, reference-mark homing), ideally contributed upstream. The time estimate below was for writing it all ourselves and should drop a lot.
+
 ## Goal
 Usable shop software: align, measure features, report pass/fail.
 
@@ -16,6 +18,7 @@ Usable shop software: align, measure features, report pass/fail.
 - Store raw 3D ball-center points; fit in 3D internally; expose only 2.5D functions in v1.
 
 ## Procedure
+0. Install OpenCMM, create the QM-353 machine package, connect to the Step 5 Pico. Check each item below against what OpenCMM already does; only build what's missing.
 1. Tip calibration + MH20 tip library (start at A0B0).
 2. Single-point touch with tip compensation.
 3. Fits: point, line, plane, circle (least squares).
