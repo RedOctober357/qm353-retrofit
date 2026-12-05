@@ -66,4 +66,5 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
+| 2026-12-05 | First power-up at TP23(+)/TP21(−), JESVERTY SPS-3010, 0.1 A limit: supply went into CC at **1.96 V / 0.095 A** (about 20 Ω) and the voltage would not rise above ~2 V. Switched off. Next: confirm polarity at the board, record the TP23–TP21 Ω reading, check diode mode both ways, then a short test at a 0.3 A limit (≤5 s) to see whether it starts up or stays in CC. ![03-first-powerup-cc-limit.jpg](images/03-power-up/03-first-powerup-cc-limit.jpg) |
 | 2026-12-05 | Pre-power checks (quick path, no breakout), using the FNIRSI 2C53T meter: TP23 (+12 V) to TP21 (GND) is not shorted, and TP21 beeps to chassis. COSEL input pins are under the module, so not checked directly. |
