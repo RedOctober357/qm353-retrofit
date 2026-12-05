@@ -10,6 +10,7 @@ Every project decision in one table, newest first. "By" says whether Ryan decide
 
 | Date | Decision | By | Reason | Where |
 |---|---|---|---|---|
+| 2026-12-05 | **Proposal:** cable from the Honda plug to the Pico with 3 shielded Cat6 cables (one per axis: A±, B±, ref±, GND/probe), RJ45 jacks at the Honda end, screw-terminal breakouts at the Pico; shield grounded at the Pico end only | Claude recommendation after Ryan asked about RJ45; **Ryan to confirm** | Twisted pairs suit RS-422; cheap, standard cables | [Step 5](guide/05-counter-dro.md) |
 | 2026-12-05 | Buy the **Pico 2 W** instead of the Pico 2; USB first, wireless later | Claude recommendation after Ryan asked about the W; confirm when ordering | Same pins and firmware; keeps wireless open | [Step 5](guide/05-counter-dro.md) |
 | 2026-12-05 | Run everything from one 12 V supply (12→5 V buck for the Pico) | Claude recommendation | Pico doesn't depend on the PC's USB port | Step 5 |
 | 2026-12-05 | No PCB: receivers on breadboard, then perfboard | Claude answer to Ryan's question | Three chips and a few resistors | Step 5 |

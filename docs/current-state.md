@@ -1,5 +1,5 @@
 ---
-tags: [cmm, status]
+tags: [cmm, state, status]
 type: state
 updated: 2026-12-05
 ---
@@ -36,6 +36,7 @@ The SIC-1 scale board powers up (12.00 V, 0.238 A, +5 V present) and the read he
 | Does the probe signal go through the 36-pin cable, or only to CN10? | Step 2 cable procedure, part C |
 | Does the SIC-1 output reference marks? | Step 2 cable procedure, part B |
 | Is the probe a TP20? Is there a reference sphere? | Step 0 |
+| Use the proposed RJ45 / Cat6 cabling (one cable per axis)? | Ryan to confirm (Step 5) |
 | Counts per mm? | Step 5 |
 
 ## Key notes

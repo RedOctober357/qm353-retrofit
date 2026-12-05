@@ -7,6 +7,7 @@ updated: 2026-12-05
 
 Dated work log for the whole project, newest first. Add new entries at the top; never rewrite or delete old ones (corrections go in a new entry). Start-of-session context is in [Current State](current-state.md).
 
+- 2026-12-05 — Ryan asked about RJ45 from the Honda plug to the Pico. Added a proposed cabling option to Step 5 (3 shielded Cat6 cables, one per axis, T568B pin table), its parts to the buy list, and a proposal row in Decisions for Ryan to confirm.
 - 2026-12-05 — Reorganized the CMM notes for AI reading (Ryan asked): new [Current State](current-state.md) (entry point), [Hardware Facts](hardware-facts.md), [Decisions](decisions.md) and this Log (moved out of the overview, entries unchanged). Overview is now the index. Consistent frontmatter (type, status, updated) on every note; Test Plan, Phase 2 Pin Guide and Wiring Setup marked superseded, Feasibility historical. Sync now mirrors the new notes and turns wikilinks into working repo links.
 - 2026-12-05 — Ryan opened the original PC cable plug: Honda PCS-E36FA, IDC type. Added a cable probing procedure to Step 2 (continuity to TP21/TP23 and the 26C31 pins, then scope per axis, then the probe line) and a fill-in table in the Pinout Log. Step 5 now has a complete buy list (must-haves about $95–140).
 - 2026-12-05 — Step 5: buy the Pico 2 W instead of the Pico 2 (same pins, wireless for later; USB first). Added a 12→5 V buck so one supply runs the Pico and the SIC-1. OpenCMM's app is serial-only, so wireless needs a virtual COM bridge or a TCP option in the app.
