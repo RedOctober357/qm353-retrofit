@@ -8,7 +8,7 @@ updated: 2026-12-05
 **Canonical entry point for every CMM session.** Read this note first, then only the step page you're working on. Update it at the end of every session (status, next actions, open questions).
 
 ## Status (2026-12-05)
-The SIC-1 scale board powers up (12.00 V, 0.238 A, +5 V present) and the read heads are confirmed **analog sin/cos**, so the SIC-1 stays as the interpolator. Next: map the original cable plug and order the Step 5 reader parts (Pico 2 W + 3× AM26LV32E).
+The SIC-1 scale board powers up (12.00 V, 0.238 A, +5 V present) and the read heads are confirmed **analog sin/cos**, so the SIC-1 stays as the interpolator. Next: map the original cable plug and order the Step 5 reader parts. Design (Ryan): a small reader enclosure mounted below the SIC-1, one 12 V input, short E36 jumper, USB/Wi-Fi out.
 
 | Step | Page | Status | Where it stands |
 |---|---|---|---|
@@ -17,7 +17,7 @@ The SIC-1 scale board powers up (12.00 V, 0.238 A, +5 V present) and the read he
 | 2 | [Pinout Map](guide/02-pinout.md) | 🟨 in progress | 26C31 drivers found. Cable plug opened (IDC); mapping not done |
 | 3 | [Power-Up](guide/03-power-up.md) | 🟨 in progress | Powers up at 1.0 A limit. TP20 reading and heat check open |
 | 4 | [Signals](guide/04-signals.md) | ✅ done | Analog sin/cos confirmed (TP5 = X) |
-| 5 | [Counter and DRO](guide/05-counter-dro.md) | ⬜ not started | Buy list, wiring and GPIO map ready; parts not ordered |
+| 5 | [Counter and DRO](guide/05-counter-dro.md) | ⬜ not started | Enclosure design, buy list, wiring and GPIO map ready; parts not ordered |
 | 6 | [Accuracy Baseline](guide/06-accuracy.md) | ⬜ not started | — |
 | 7 | [Software](guide/07-software.md) | ⬜ not started | Plan: use OpenCMM's app |
 
@@ -36,7 +36,7 @@ The SIC-1 scale board powers up (12.00 V, 0.238 A, +5 V present) and the read he
 | Does the probe signal go through the 36-pin cable, or only to CN10? | Step 2 cable procedure, part C |
 | Does the SIC-1 output reference marks? | Step 2 cable procedure, part B |
 | Is the probe a TP20? Is there a reference sphere? | Step 0 |
-| Use the proposed RJ45 / Cat6 cabling (one cable per axis)? | Ryan to confirm (Step 5) |
+| Does the E36 connector carry +12 V and GND (so the jumper can power the SIC-1)? | Step 2 cable procedure, part A |
 | Counts per mm? | Step 5 |
 
 ## Key notes
