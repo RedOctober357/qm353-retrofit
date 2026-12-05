@@ -37,7 +37,7 @@ Power off. Meter on continuity. The 36-pin Honda connector's pins are reachable 
 2. **GND pins:** TP21 → each connector pin. Mark every pin that beeps.
 3. **+12 V pin(s):** TP23 → each connector pin. This is where the board was originally powered from the PC.
 4. **+5 V:** TP22 → each pin (usually none).
-5. **Signal pins:** for each 26C31 chip (U17, U18, U19), touch the output pins **2, 3, 5, 6, 10, 11, 13, 14** and find which connector pin each one reaches (through the FL filter arrays it's still continuity). Pairs: 2/3 = channel 1 (Y/Z), 6/5 = ch 2, 10/11 = ch 3, 14/13 = ch 4. Pin 16 = Vcc (5 V), pin 8 = GND.
+5. **Signal pins:** for each 26C31 chip (U17, U18, U19), touch the output pins **2, 3, 5, 6, 10, 11, 13, 14** and find which connector pin each one reaches (through the FL filter arrays it's still continuity). Output pairs (+/−): 2/3 = driver 1, 6/5 = driver 2, 10/11 = driver 3, 14/13 = driver 4. Pin 16 = Vcc (5 V), pin 8 = GND.
 6. Any connector pin left over: check it against CN10 (probe, TF) and CN100.
 7. Fill in the Pinout Log as you go: pin, net (e.g. "U17 pin 2"), suspected function. Which channel is X/Y/Z gets confirmed later with the scope.
 
