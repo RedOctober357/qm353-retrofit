@@ -30,6 +30,17 @@ Find out what the 36-pin cable carries without powering anything. The ICs near t
    - Probe line → probe connector
 5. Fill in `hardware/pinout.md` (mark unknowns `?`) and the Board ICs table.
 
+### QM-353 quick path: map from the board side (no breakout)
+Power off. Meter on continuity. The 36-pin Honda connector's pins are reachable from the solder side or by touching the contacts inside the shell with a fine probe.
+
+1. Find **pin 1** on the Honda connector (a triangle or "1" on the shell or silkscreen; CN2 is printed next to it). Number the pins along each row as printed on the shell. Write the numbering down with a photo before you start.
+2. **GND pins:** TP21 → each connector pin. Mark every pin that beeps.
+3. **+12 V pin(s):** TP23 → each connector pin. This is where the board was originally powered from the PC.
+4. **+5 V:** TP22 → each pin (usually none).
+5. **Signal pins:** for each 26C31 chip (U17, U18, U19), touch the output pins **2, 3, 5, 6, 10, 11, 13, 14** and find which connector pin each one reaches (through the FL filter arrays it's still continuity). Pairs: 2/3 = channel 1 (Y/Z), 6/5 = ch 2, 10/11 = ch 3, 14/13 = ch 4. Pin 16 = Vcc (5 V), pin 8 = GND.
+6. Any connector pin left over: check it against CN10 (probe, TF) and CN100.
+7. Fill in the Pinout Log as you go: pin, net (e.g. "U17 pin 2"), suspected function. Which channel is X/Y/Z gets confirmed later with the scope.
+
 ## OpenCMM check
 Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
 
