@@ -39,12 +39,14 @@
 
 | Area | OpenCMM | Our plan | Same or different, and why |
 |---|---|---|---|
-| Microcontroller | Pico 2 (RP2350), MicroPython | Pico 2 (was Teensy 4.1) | **Same.** Changed to match. Teensy kept only as a fallback if IRQ latch timing isn't good enough. |
+| Microcontroller | Pico 2 (RP2350), MicroPython | Pico 2 W (was Teensy 4.1; W chosen 2026-12-05) | **Same.** Changed to match. Teensy kept only as a fallback if IRQ latch timing isn't good enough. |
 | Firmware and serial protocol | PIO 4× decoder, hard-IRQ probe latch, NDJSON `dro`/`hit`, `PING`/`ZERO`, 115200 baud | Start from it | **Same.** Lets the OpenCMM app run unchanged. |
 | Pin map | X GP2/3, Y GP6/7, Z GP10/11, probe GP14 | Same pins | **Same.** |
+| PC link | USB serial (COM port) only; the app has no network code | USB first; wireless later via the Pico 2 W (TCP + virtual COM bridge, or a TCP option added to the app) | **Addition (future).** Same firmware and pins; probe latching stays on the Pico, so accuracy is unchanged. Reason for wireless: (add reason) |
 | Scale signal input | A+/B+ single-ended into GPIO with pull-ups | AM26LV32 (3.3 V) RS-422 receivers on A/B (and probe/reference) | **Different.** Our source is the SIC-1's 26C31 RS-422 outputs; receivers keep the noise immunity and keep 5 V differential levels off the Pico pins. |
 | Scales | Renishaw digital readheads, wired straight to the Pico | Mitutoyo heads, analog sin/cos (confirmed 2026-12-05), read through the SIC-1 | **Different by necessity.** The heads are analog, so the SIC-1 stays as the interpolator (OpenCMM can't read sin/cos). |
 | Scale power | USB VBUS 5 V | Separate current-limited 12 V supply for the SIC-1 | **Different.** The SIC-1 needs 12 V (COSEL 12→5 V converter). |
+| Pico power | USB VBUS | 12→5 V buck from the SIC-1's 12 V supply into VSYS through a Schottky diode | **Different.** One supply powers everything, and the Pico doesn't depend on the PC's USB port. |
 | Analog heads (SRD 908926; confirmed 2026-12-05: ~1.76 Vpp sine on TP5, X axis) | Not handled (Renishaw digital heads) | Keep the SIC-1; if removed, a Heidenhain IBV/EXE box or iC-Haus interpolator per axis, not ADC on the Pico (LinuxCNC forum experience) | **Different by necessity.** OpenCMM has no analog front end; whatever we add should output A/B into the same Pico pins so the firmware stays the same. |
 | Reference marks | Not used | Capture if the SIC-1 outputs them | **Addition.** Needed for a repeatable machine zero and an error map; offer upstream. |
 | Desktop software | OpenCMM Studio (Qt/OCCT, Windows) | Use it (Step 7) | **Same.** Replaces most of our own 2.5D software plan. |
