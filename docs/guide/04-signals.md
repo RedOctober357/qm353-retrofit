@@ -1,6 +1,6 @@
 # Step 4 — Signal characterization
 
-**Status:** ⬜ not started · **Time:** 2–4 h · **Cost:** $100–500 (scope) + $15 (logic analyzer)
+**Status:** 🟨 in progress · **Time:** 2–4 h · **Cost:** $100–500 (scope) + $15 (logic analyzer)
 
 [← Guide index](README.md)
 
@@ -33,7 +33,7 @@ For a 2-channel battery scope such as the FNIRSI 2C53T. The SIC-1 is powered as 
 
 **Air must be on before any axis moves.** If there's no filtered air yet, do only step 4 below (static levels) and stop.
 
-1. **Scope setup:** probes on ×10 (and the scope set to ×10), DC coupling, **1 V/div**, timebase **2 ms/div**, auto trigger, rising edge on CH1. Both ground clips on **TP21 (GND)**. Keep the scope on battery, not on its USB charger.
+1. **Scope setup:** probes on ×10 (and the scope set to ×10), **DC** coupling, auto trigger, rising edge on CH1. **Prove it first on TP22**: it must show a flat line at 5 V. Then for the A/B test points use 100–500 mV/div and a slow timebase (~100 ms/div) for hand creeping. Both ground clips on **TP21 (GND)**. Keep the scope on battery, not on its USB charger.
 2. **CH1 → TP5 (A), CH2 → TP4 (B).** These are the A/B test points for one axis, probably X (next to VR1–VR5). Confirm by which axis makes them move.
 3. With air on, **creep that axis slowly by hand** (fine feed if it has one).
 4. **Static first:** with the axis still, note each channel's DC level. Then move a little and see if it changes.
@@ -66,4 +66,4 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
-| | |
+| 2026-12-05 | First scope attempt (FNIRSI 2C53T), board powered at 12 V: flat 0 V on TP5/TP4 **and also on TP22**, which the meter reads as 5 V. So the scope setup or probe contact was wrong (possibly the probe in CH2 while viewing CH1, AC coupling, or the tip not touching), not the signals. **Analog vs digital is still open.** Next time: first prove the scope on TP22 (must show a flat 5 V line), then TP5/TP4, TP10/11, TP16/17 at DC, 100–500 mV/div, 100 ms/div while creeping each axis. Alternative: meter on DC V at TP5 while creeping X very slowly; a reading that swings smoothly up and down means sine (analog), one that jumps between ~0 and ~5 V means digital. |

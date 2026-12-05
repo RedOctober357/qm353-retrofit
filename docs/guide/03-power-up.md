@@ -57,8 +57,8 @@ Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../openc
 - Any hot components
 
 ## Pass criteria
-- [ ] Logic ICs see 4.75–5.25 V
-- [ ] Current in the expected range
+- [x] Logic ICs see 4.75–5.25 V (TP22 = 5 V)
+- [x] Current in the expected range (0.238 A at 12 V)
 - [ ] Nothing gets hot
 
 ## Results
@@ -66,6 +66,7 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
+| 2026-12-05 | TP22 reads **5 V** on the Klein meter with the board at 12 V. Still to record: TP20 (+A5V) and the heat check. |
 | 2026-12-05 | **Powered up (resumed).** With the current limit raised to 1.0 A, the supply held **12.00 V in CV at 0.238 A (2.86 W)**. The earlier current-limit hold was the start-up surge (the low limit stopped the DC-DC from starting), not a fault. Each axis's LED group shows a green LED lit. Rail readings (TP22 +5 V, TP20 +A5V) still to record. ![03-powered-12v-0238a.jpg](images/03-power-up/03-powered-12v-0238a.jpg) ![03-board-powered-leds.jpg](images/03-power-up/03-board-powered-leds.jpg) |
 | 2026-12-05 | **Paused (Ryan): power-up left open, blocked.** The board holds the supply in current limit (1.96 V at 0.1 A, 3.89 V at 0.3 A). To resume: (1) heat check, 10 s at 0.3 A; (2) read TP22 (+5 V) and TP20 (+A5V) vs TP21 while held in CC, to check for back-feed into the 5 V rails; (3) photograph, then unplug CN1/CN4/CN7/CN10 **and CN100** and retest at 0.1 A to split heads/chassis loads from the board; (4) power off, check which rail (TP23/TP22/TP20) the head power pins on CN1 connect to; (5) check TP21 to the COSEL −V OUT side ground. |
 | 2026-12-05 | 0.3 A limit test: still in CC, stuck at **3.89 V / 0.30 A** (~13 Ω; about 10 Ω incremental above ~1 V, so diode-plus-resistance-like). Abnormal for a board whose 12 V→5 V converter hasn't started. Next: heat check (10 s at 0.3 A), measure TP22/TP20 while held in CC (back-feed into the 5 V rails?), then unplug CN1/CN4/CN7/CN10/CN100 (photographed first) and retest at 0.1 A to split heads from board. |
