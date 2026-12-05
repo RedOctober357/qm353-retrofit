@@ -12,7 +12,7 @@
 Get live XYZ counts and hardware-latched probe points into a PC.
 
 ## Tools and parts
-- Raspberry Pi Pico 2 (RP2350), ~$5–7 (Teensy 4.1 as fallback)
+- Raspberry Pi Pico 2 W (RP2350 with wireless), ~$7–8 (Teensy 4.1 as fallback)
 - RS-422 receivers, 3.3 V type: **AM26LV32** (runs from the Pico's 3.3 V, outputs are 3.3 V, inputs take the SIC-1's 5 V RS-422) ×3 (12 channels: X/Y/Z A/B = 6, probe, reference marks), plus spares. Plain AM26C32 runs at 5 V and outputs 5 V, so don't feed it straight into the Pico.
 - Honda PCS-E36 mating plug or breakout for the SIC-1 cable
 - Current-limited 12 V supply for the SIC-1 (the bench supply works for now)
@@ -22,7 +22,7 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 ### Shopping list (Step 5 reader, aligned with OpenCMM)
 | Qty | Part | Why | Approx. |
 |---|---|---|---|
-| 2 | [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) (RP2350), with headers (Pico 2 H) | OpenCMM's MCU; one spare | $5–7 each |
+| 2 | [Raspberry Pi Pico 2 W](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) (RP2350 + Wi-Fi/Bluetooth), with headers (Pico 2 WH) | OpenCMM's MCU; one spare. Same pins and firmware as the Pico 2; the W adds wireless for later (see below) | $7–8 each |
 | 4 | [AM26LV32E](https://www.ti.com/product/AM26LV32E) quad RS-422 receiver, 3.3 V (SOIC-16, e.g. AM26LV32EIDR; [datasheet](https://www.ti.com/lit/gpn/am26lv32e)) | 3.3 V receivers for 12 channels + 1 spare | $2–4 each |
 | 4 | SOIC-16 to DIP adapter boards | Lets the receivers go on a breadboard | ~$1 each |
 | 12 | 120 Ω resistors (1/4 W) | RS-422 line termination at each receiver input pair | pennies |
@@ -31,6 +31,7 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 | 1 | Breadboard + jumper wires, or perfboard | Prototype | $10–15 |
 | 1 | USB cable (data, not charge-only) | Pico to PC | — |
 | — | 12 V supply | Bench supply for now; a 12 V 1 A DIN supply later | — |
+| 1 | 12 V → 5 V buck converter module (≥1 A, e.g. an LM2596 or MP1584 board) + 1 Schottky diode (e.g. 1N5819) | Runs the Pico from the SIC-1's 12 V supply, so one supply powers everything and the Pico runs without a PC USB port | $2–5 |
 
 Total roughly **$40–60** without the supply or a spare plug.
 
@@ -83,6 +84,15 @@ SIC-1 (12 V from bench supply)            Receiver board                        
 - **Probe:** if the probe reaches the cable through a 26C31 pair, use U1 ch4. If it turns out to be a plain contact (as OpenCMM expects: normally closed to GND), skip the receiver and wire it to GP14 with the Pico's internal pull-up.
 - OpenCMM's PIO decoder expects B on the pin right after A (GP2→GP3 etc.), so keep each A/B pair on consecutive GPIOs.
 - Keep the receiver board close to the Pico and the RS-422 pairs twisted.
+
+### Power from one supply
+Set the buck converter to 5.0 V *before* connecting it. Buck 5 V → Schottky diode (anode) → diode cathode → Pico **VSYS (pin 39)**; buck GND → Pico GND. The diode lets USB and the buck be connected at the same time without back-feeding each other. Buck input comes from the same 12 V that feeds the SIC-1 (TP23/TP21 for now).
+
+### Future: wireless (Pico 2 W)
+Decided 2026-12-05: buy the Pico 2 W instead of the Pico 2 so wireless stays an option. Plan: get everything working over USB first with OpenCMM's firmware unchanged, then add wireless.
+- The W's radio uses internal pins (GP23, GP24, GP25, GP29), none of which are in our pin map, so the wiring above doesn't change. OpenCMM's firmware doesn't use the onboard LED, so nothing in it collides with the radio.
+- OpenCMM Studio only talks to a serial (COM) port (checked 2026-12-05: `PicoSerialController` uses QSerialPort, no network code). Two ways to go wireless: (1) the Pico serves the same NDJSON stream over TCP on Wi-Fi and a virtual COM port bridge on the PC (e.g. com0com + hub4com, or a commercial "serial over TCP" driver) makes it look like a COM port; or (2) add a TCP option to OpenCMM's app and offer it upstream.
+- Accuracy isn't affected: the probe hit latches the X/Y/Z counts on the Pico itself, and only the result is sent. Wireless only adds delay to the live DRO display.
 
 ## Safety
 - Supply scale power from the rail confirmed in Step 3, with current limit.
