@@ -32,11 +32,29 @@ Know exactly what you have before touching anything: model, serial, probe system
 ## Pass criteria
 - [ ] All photos taken and committed to `docs/guide/images/00-inventory/`
 - [x] Calibration files backed up in 2 places
-- [ ] Probe head type confirmed
+- [x] Probe head type confirmed
 
 ## Results
 _Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/00-inventory/` as `00-<description>.jpg` and link them here._
 
+**Photos**
+
+![00-nameplate.jpg](images/00-inventory/00-nameplate.jpg)
+![00-cal-certificate.jpg](images/00-inventory/00-cal-certificate.jpg)
+![00-mh20-probe-head.jpg](images/00-inventory/00-mh20-probe-head.jpg)
+![00-cable-port.jpg](images/00-inventory/00-cable-port.jpg)
+![00-sic1-board-left.jpg](images/00-inventory/00-sic1-board-left.jpg)
+![00-sic1-board-right.jpg](images/00-inventory/00-sic1-board-right.jpg)
+![00-cn7-z-scale.jpg](images/00-inventory/00-cn7-z-scale.jpg)
+![00-cn1-x-cn4-y-scale.jpg](images/00-inventory/00-cn1-x-cn4-y-scale.jpg)
+![00-cn10-tf.jpg](images/00-inventory/00-cn10-tf.jpg)
+![00-cable-tags-cn7-cn1.jpg](images/00-inventory/00-cable-tags-cn7-cn1.jpg)
+![00-cable-tags-cn4.jpg](images/00-inventory/00-cable-tags-cn4.jpg)
+![00-cable-tag-cn10.jpg](images/00-inventory/00-cable-tag-cn10.jpg)
+![00-cable-tag-cn100.jpg](images/00-inventory/00-cable-tag-cn100.jpg)
+
 | Date | Notes |
 |---|---|
+| 2026-12-05 | **Photos, round 1 (13 photos).** Nameplate: Mitutoyo code **198-314**, serial **BD000030**, made by Mitutoyo Sul Americana (Brazil), CE marked. Calibration sticker: Mitutoyo America, calibrated 10/07/04, certificate 339404 (customer number blurred in the saved photo). Probe head: **Renishaw MH20** (not MH20i), with a manual lock knob. The probe module is marked "Made in UK", model not readable yet. |
+| 2026-12-05 | **Scale interface board** (inside the machine; photos `00-sic1-board-left/right`): one board, silkscreen **SIC-1**, PCB ID **UD1SRDABS**. Scale connectors CN1 = X, CN4 = Y, CN7 = Z, CN10 = "TF" (probably the touch probe); cable tags match. CN100 tag on a cable to the chassis. Power: COSEL ZUS3 1205 DC-DC (12 V in → 5 V 600 mA out); test points TP22 +5 V, TP21 GND, TP23 +12 V. Three Mitutoyo MN181-11FP chips and many trim pots and A/B test points, so the board seems to condition the scale signals itself (to confirm in Step 2). PC cable connector: **Honda PCS-E36LMD, a 36-pin connector, not the 50-pin Centronics assumed in the guide.** The port on the case (`00-cable-port`) is a half-pitch connector, probably the same one. |
 | 2026-12-05 | Started Step 0. Floppy backup (70 files) copied from Google Drive (`CMM Files/QM-353 Floppy`) to the repo at `data/calibration/00D030/`, original dates kept, with SHA256 checksums. Backups now in 2 places: Drive and GitHub. All 3 copies of `CMMCOMP.DAT` are identical. |

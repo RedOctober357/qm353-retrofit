@@ -4,6 +4,8 @@ Fill in during Phase 2 (unpowered continuity) and Phase 4 (scope). Mark untraced
 
 Connector: 50-pin Centronics (SCSI-1 style), CMM side.
 
+> **Update 2026-12-05 (Step 0 photos):** the connector on the CMM's scale board (SIC-1 / UD1SRDABS) is a **Honda PCS-E36LMD, 36 pins**, not a 50-pin Centronics. Count the pins on both cable ends before buying a breakout. The PC end may still differ. Board connectors: CN1 X scale, CN4 Y scale, CN7 Z scale, CN10 TF (probe), CN100 cable to the chassis. Power test points: TP22 +5 V, TP21 GND, TP23 +12 V (COSEL ZUS3 1205, 12 V in → 5 V out), so the board likely takes +12 V over the PC cable.
+
 | Pin | Board net / IC pin | Function | Level | Notes |
 |---|---|---|---|---|
 | 1 | | | | |
