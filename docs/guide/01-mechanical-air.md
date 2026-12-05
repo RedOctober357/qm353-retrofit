@@ -1,6 +1,6 @@
 # Step 1 — Mechanical and air check
 
-**Status:** ⬜ not started · **Time:** 2–3 h + 24 h soak · **Cost:** $30–80 (filter/regulator)
+**Status:** 🟨 in progress · **Time:** 2–3 h + 24 h soak · **Cost:** $30–80 (filter/regulator)
 
 [← Guide index](README.md)
 
@@ -47,4 +47,4 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
-| | |
+| 2026-12-05 | Air connected; Ryan reports all three axes move on air. Pressure, filtering, full-travel smoothness, probe reseat and the 24 h temperature soak not yet recorded. |
