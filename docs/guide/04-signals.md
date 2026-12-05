@@ -19,8 +19,9 @@ Confirm the scale signal type, resolution and probe trigger. This decides DIY vs
 - Bench supply output is floating: clip the scope ground to the GND terminal only (scope ground = earth).
 
 ## Procedure
+0. **Map test points to axes first:** CH1 on TP5, then TP11, then TP17; move X only, then Y only, then Z only, and note which axis makes each one swing.
 1. Scope CH1 on X A+, CH2 on X A−. Move X slowly. Record waveform shape (square/sine), levels, single-ended vs differential (math CH1 − CH2), A/B phase and direction.
-2. **Scale heads vs board output.** With the SIC-1 powered, scope the X head's own signals on test points TP4/TP5 and on the CN1 pins (find the power pins first in Step 2). Sine waves = analog heads (a Pico needs an interpolator front end to replace the SIC-1); square waves = digital heads (a Pico 2 + receivers can replace the SIC-1, as in OpenCMM). Also measure the head supply voltage and current on CN1.
+2. **Scale heads vs board output.** With the SIC-1 powered, scope a head's own signals on its A/B test points (TP4/TP5, TP10/TP11 or TP16/TP17; which axis each pair belongs to is not yet mapped) and on the CN1/CN4/CN7 pins (find the power pins first in Step 2). Sine waves = analog heads (a Pico needs an interpolator front end to replace the SIC-1); square waves = digital heads (a Pico 2 + receivers can replace the SIC-1, as in OpenCMM). Also measure the head supply voltage and current on CN1.
 3. Find the Z (index/reference) pulse.
 4. Repeat for Y and Z axes.
 5. Probe line: deflect the stylus; record trigger edge, levels, and any chatter on trigger and reseat.
@@ -34,7 +35,7 @@ For a 2-channel battery scope such as the FNIRSI 2C53T. The SIC-1 is powered as 
 **Air must be on before any axis moves.** If there's no filtered air yet, do only step 4 below (static levels) and stop.
 
 1. **Scope setup:** probes on ×10 (and the scope set to ×10), **DC** coupling, auto trigger, rising edge on CH1. **Prove it first on TP22**: it must show a flat line at 5 V. Then for the A/B test points use 500 mV/div and a **fast timebase (5–10 ms/div, down to 1–2 ms/div for brisk moves)** while moving the axis steadily in one direction, and press **RUN/STOP** to freeze the trace (or use Normal/Single trigger at ~2.5 V). A slow timebase (100+ ms/div) aliases: steady motion looks flat and only stops or taps show waves. Expected frequency = speed ÷ grating pitch (e.g. 5 mm/s on 20 µm ≈ 250 Hz). Both ground clips on **TP21 (GND)**. Keep the scope on battery, not on its USB charger.
-2. **CH1 → TP5 (A), CH2 → TP4 (B).** These are the A/B test points for one axis, probably X (next to VR1–VR5). Confirm by which axis makes them move.
+2. **CH1 → TP5 (A), CH2 → TP4 (B).** These are the A/B test points for one axis. **Which axis is not yet known**: on 2026-12-05 TP5 responded while Ryan moved **Y**. Map it by moving one axis at a time.
 3. With air on, **creep that axis slowly by hand** (fine feed if it has one).
 4. **Static first:** with the axis still, note each channel's DC level. Then move a little and see if it changes.
 5. **Read the waveform:**
@@ -66,6 +67,7 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
+| 2026-12-05 | **Correction (Ryan):** the TP5 captures above were taken while moving the **Y axis**, not X. The test-point-to-axis mapping (TP4/5, TP10/11, TP16/17) is **unconfirmed**. Next session, first move one axis at a time with the probe on TP5, TP11 and TP17 to map them. |
 | 2026-12-05 | TP5, axis unlocked and moving (1 V/div, 5 ms/div, frozen): a **smooth, rounded excursion of ~840 mVpp** around the ~2.5 V rest level, with no square edges. **Strong evidence the heads are analog sin/cos** (a full clean sine period still to capture). **Next session:** TP4 on CH2 for the 90° quadrature partner, then Y and Z test points (TP10/11, TP16/17). ![04-scope-tp5-moving-5ms.jpg](images/04-signals/04-scope-tp5-moving-5ms.jpg) |
 | 2026-12-05 | TP5 at rest, axis lock still screwed down (1 V/div, 1 ms/div, frozen with RUN/STOP): flat line at about 2–2.5 V DC with ~150 mVpp noise. This is the rest level, consistent with an analog sin/cos offset. **Next session:** unlock the axis, 500 mV–1 V/div at **5–10 ms/div**, and freeze with RUN/STOP during brisk steady motion, or set the trigger to Normal/Single at ~2.5 V on a rising edge so it catches the wave. Then CH2 on TP4 for the 90° shift, then the other axes. ![04-scope-tp5-rest-level.jpg](images/04-signals/04-scope-tp5-rest-level.jpg) |
 | 2026-12-05 | TP5 while Ryan screwed down the axis lock (1 V/div, 200 ms/div, DC): ~1.68 Vpp oscillation around ~2 V (17 Hz on screen). The small carriage movement from tightening the lock shows up as signal, which supports a real scale signal, likely analog. ![04-scope-tp5-axis-lock.jpg](images/04-signals/04-scope-tp5-axis-lock.jpg) |
