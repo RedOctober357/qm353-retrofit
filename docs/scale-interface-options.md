@@ -51,6 +51,13 @@ Possible, but how hard depends on one fact that Step 4 settles: what the read he
 - **ADC + software interpolation** (sample sin/cos, atan2, correct offset/gain/phase in software): cheapest parts, hardest firmware. Needs 6 analog inputs (Pico 2 RP2350A has 4; RP2350B boards or an external ADC needed) and careful analog design to hold 0.5 µm.
 - In all three, you also have to **reproduce the head's power and any LED drive** the board supplies (the board has a separate +A5V analog rail, TP20), and replace the per-axis trim the factory set with VR5/VR13/VR21.
 
+**LinuxCNC forum thread on analog scales** (Ryan's link, 2018: https://forum.linuxcnc.org/27-driver-boards/34989-analog-linear-encoders). What it adds:
+- The standard fix there is a **Heidenhain interface box per axis**: **IBV** series for 1 Vpp voltage signals, **EXE** series for 11 µApp current signals. These output square-wave quadrature, often with built-in interpolation, and turn up used on eBay. Check which signal type the heads use (voltage or current) before buying. Current signals can be turned into voltage with a resistor.
+- A LinuxCNC developer reported that **sampling sin/cos with an Arduino and interpolating in software "never worked particularly well"** and didn't recommend it. That is a warning for the ADC-in-a-Pico route above.
+- The STMBL servo-drive board can read sin/cos; its LV (logic) half could be borrowed as a reference design.
+- No mention of Mitutoyo scales, no resolution figures, and no Mesa card with a native sin/cos input. Replacing the scales with digital ones came up but wasn't decided.
+- Takeaway for us: if the heads are analog and we remove the SIC-1, the realistic options are a used Heidenhain IBV/EXE box per axis (only if the Mitutoyo levels match) or a proper interpolator IC (iC-Haus). A home-made ADC interpolator on the Pico is the least likely to reach 0.5 µm.
+
 **Probe:** easy either way. The TP20 on the MH20 is a normally closed switch; wire it to a Pico GPIO with a pull-up, latch all three counters in an interrupt (OpenCMM does this) or in hardware (Teensy 4.1).
 
 **Comparison**
@@ -80,6 +87,7 @@ Possible, but how hard depends on one fact that Step 4 settles: what the read he
 - Manual CMM retrofit quotes (CMM-Manager + scale interface kit ~$7k): https://elsmar.com/elsmarqualityforum/threads/how-to-retrofit-an-old-manual-cmm.65825/
 - Heidenhain EIB 700 / IK 220 (1 Vpp interfaces): https://heidenhain.com/products/signal-converters/computer-aided-measurement
 - US Digital QSB (single-ended or differential quadrature, 6 MHz, one axis): https://www.usdigital.com/products/QSB
+- LinuxCNC forum, analog linear encoders (Heidenhain EXE/IBV boxes; Arduino interpolation not recommended): https://forum.linuxcnc.org/27-driver-boards/34989-analog-linear-encoders
 - OpenCMM (similar open-source retrofit, Pico 2 + Renishaw digital scales): https://github.com/jlsmachine/OpenCMM (see OpenCMM Review)
 
 Costs are rough 2026 estimates or third-party quotes; get real quotes before buying.
