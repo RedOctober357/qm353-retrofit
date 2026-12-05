@@ -1,6 +1,6 @@
 # Step 4 — Signal characterization
 
-**Status:** 🟨 in progress · **Time:** 2–4 h · **Cost:** $100–500 (scope) + $15 (logic analyzer)
+**Status:** ✅ done · **Time:** 2–4 h · **Cost:** $100–500 (scope) + $15 (logic analyzer)
 
 [← Guide index](README.md)
 
