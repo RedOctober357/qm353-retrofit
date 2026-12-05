@@ -31,6 +31,24 @@ Z head label (photo `00-z-read-head-srd`, 2026-12-05): Mitutoyo **SRD HEAD**, "1
 - The head is a compact block with a short cable, so it likely holds just the LED and photodiodes, maybe a preamp. That still fits the analog sin/cos hypothesis; nothing found says otherwise.
 - What would settle it: a scope on the CN7 pins (Step 4), or asking Mitutoyo or a used-parts dealer (metrologyparts.com sells tested heads, so they know how to test them) for the 908926 output signal and pinout.
 
+**Update 2026-12-05:** Ryan found that Google's AI answer describes the 908926 as an analog sinusoidal (1 Vpp-style) quadrature head. Recorded as **likely analog 1 Vpp (unverified, per Google AI; no datasheet)**. It matches the board evidence. Confirm level and pitch with the Step 4 scope check before buying anything.
+
+## If the heads are analog: three ways forward
+
+The grating pitch decides how much interpolation is needed: to reach the original ~0.5 µm per count, a 20 µm pitch needs ×10 interpolation with 4× quadrature counting (×40 total edges per period); a 40 µm pitch needs ×20. Step 4 gives the counts per mm through the SIC-1, which pins this down.
+
+| | A. Keep SIC-1 + Pico 2 | B. Heidenhain IBV (1 Vpp) / EXE (11 µA) box per axis + Pico 2 | C. iC-Haus interpolator board per axis + Pico 2 |
+|---|---|---|---|
+| What it is | Mitutoyo's own board does the interpolation; the Pico reads its RS-422 A/B through AM26C32s | Industrial interpolation box: sin/cos in, square-wave A/B out (IBV 101 = ×10, IBV 102 = up to ×100; EXE for current-output heads) | Interpolator chip (e.g. iC-NQC, iC-MNF, iC-TW28) on a small custom PCB, with automatic offset/gain/phase calibration |
+| Parts cost (3 axes) | ~$60–120 total | ~$100–400 each used on eBay (new ~$1k+ each), plus cables and connectors: ~$400–1,300 | Chips ~$15–40 each, eval boards ~$100–300 each, or a custom PCB: ~$150–600 |
+| Head power, signal level | Already right (factory-set, trimmed per axis) | Box powers the head at 5 V. Only works if the Mitutoyo level matches 1 Vpp (or 11 µA for EXE); the head needs a cable adapter from its 10-pin to the box's M23/D-sub | We design it: 5 V supply, input bias and gain to suit the head's real levels |
+| Accuracy risk | Lowest: keeps Mitutoyo's trim and the original 0.5 µm resolution | Medium: box has no Mitutoyo-specific trim; level mismatch costs accuracy | Medium–high: auto-calibration helps, but layout and noise are on us |
+| Time | Days | Days, once the pinout is mapped | Weeks (PCB design, bring-up) |
+| OpenCMM fit | Same Pico pins, firmware and protocol; RS-422 receivers added | Same: boxes output RS-422/TTL A/B into the same Pico pins | Same: chip outputs A/B into the same Pico pins |
+| Removes the SIC-1? | No | Yes | Yes |
+
+**Recommendation (unchanged):** A first. It is the cheapest, keeps factory accuracy, and the firmware and software stay OpenCMM-compatible. B is the best fallback if the SIC-1 fails or must go: buy one used IBV box to test on one axis after Step 4 confirms 1 Vpp. C only makes sense as a deliberate project (for example a product, or to contribute an analog front end to OpenCMM). Whichever path, the Pico side stays the same, so starting with A loses nothing.
+
 ## The 10-pin scale connectors (CN1 X, CN4 Y, CN7 Z)
 
 - White Molex-style 10-position headers. In the photo (`00-cn1-x-cn4-y-scale`) about **8 wires** are populated on X and Y (gray, black, green, yellow, blue, orange, red, brown on X), so 2 positions may be unused or shield.
