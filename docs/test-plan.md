@@ -1,6 +1,6 @@
 # Test & Discovery Plan
 
-Find out what the 50-pin cable carries, get live counts and probe triggers into a PC, measure raw accuracy, then decide DIY vs buy (see README decision gate).
+Find out what the 36-pin cable carries, get live counts and probe triggers into a PC, measure raw accuracy, then decide DIY vs buy (see README decision gate).
 
 Phases 0–4 take about a weekend and cost under $300. Phase 5 is the first real time commitment.
 
@@ -17,7 +17,7 @@ Phases 0–4 take about a weekend and cost under $300. Phase 5 is the first real
 ## Phase 0: Inventory and documentation
 
 - [ ] Photograph nameplate: model, serial (00D030), date, power/air ratings.
-- [ ] Photograph the 50-pin connector on both ends and any cable labels.
+- [ ] Photograph the 36-pin connector on both ends and any cable labels.
 - [ ] Record probe head (MH20 or MH20i), probe (TP20?), stylus length/tip, reference sphere size/serial.
 - [ ] Back up recovered floppy files to two places (also `data/calibration/`).
 - [ ] Search MCOSMOS 3 disc/manuals for cable pinout, counter card model, air spec.

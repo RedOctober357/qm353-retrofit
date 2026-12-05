@@ -5,10 +5,10 @@
 [← Guide index](README.md)
 
 ## Goal
-Find out what the 50-pin cable carries without powering anything. The ICs near the connector tell you the signal type.
+Find out what the 36-pin cable carries without powering anything. The ICs near the connector tell you the signal type.
 
 ## Tools and parts
-- 50-pin SCSI screw-terminal breakout that matches the port on the case (high-density/half-pitch vs Centronics: check before buying)
+- 36-pin half-pitch screw-terminal breakout to mate with the Honda PCS-E36 connector (check fit before buying)
 - DMM with continuity beep
 - Magnifier, camera
 

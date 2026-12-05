@@ -1,8 +1,8 @@
 # Phase 2 Field Guide: Investigating the CMM Pins
 
-**Goal:** find out what the 50-pin cable carries, without powering anything.
+**Goal:** find out what the 36-pin cable carries, without powering anything.
 **Time:** 3–5 hours. Can be split over several sessions.
-**Result:** a filled-in pin log, plus the answer to one question: keep the 50-pin cable, or bypass the board?
+**Result:** a filled-in pin log, plus the answer to one question: keep the 36-pin cable, or bypass the board?
 
 ---
 
@@ -16,7 +16,7 @@
 
 **Tools**
 - [ ] DMM, with continuity (beep) and diode modes
-- [ ] 50-pin Centronics screw-terminal breakout
+- [ ] 36-pin half-pitch screw-terminal breakout (Honda PCS-E36 mate)
 - [ ] Phone camera and flashlight
 - [ ] Magnifier, or the phone's zoom
 - [ ] Pen, and a printed copy of `hardware/pinout.md`
@@ -24,9 +24,9 @@
 - [ ] Screwdrivers for the board cover
 
 **Shortcut — try this first (15 min)**
-- [ ] Check the MCOSMOS 3 manuals for a 50-pin cable pinout.
+- [ ] Check the MCOSMOS 3 manuals for a 36-pin cable pinout.
 - [ ] Call Mitutoyo America with serial **00D030**. Ask for:
-  - the 50-pin pinout
+  - the 36-pin pinout
   - the scale signal type
   - the supply voltage
 
@@ -36,12 +36,12 @@ If you get a pinout, the rest of this guide becomes a check of theirs, not a sea
 
 ## Step 1 — Power down and open up (15 min)
 
-1. Unplug the CMM from everything: the 50-pin cable, and any power you find.
+1. Unplug the CMM from everything: the 36-pin cable, and any power you find.
 2. Turn the air off.
-3. Find the main board. It's where the 50-pin cable goes into the machine.
+3. Find the main board. It's where the 36-pin cable goes into the machine.
 4. Remove the cover. Put the screws in a cup.
 
-✅ **Done when:** you can see the board and the 50-pin connector.
+✅ **Done when:** you can see the board and the 36-pin connector.
 
 ---
 
@@ -51,7 +51,7 @@ Take these photos before touching anything:
 
 - [ ] The whole board, straight on
 - [ ] The back of the board, if you can reach it
-- [ ] The 50-pin connector, close up
+- [ ] The 36-pin connector, close up
 - [ ] Every other connector on the board, close up: these go to the read heads and the probe
 - [ ] Every label, sticker and part number
 
@@ -63,7 +63,7 @@ Take these photos before touching anything:
 
 ## Step 3 — Read the chips (30 min)
 
-Find the chips near the 50-pin connector and near the scale connectors. Write down every part number.
+Find the chips near the 36-pin connector and near the scale connectors. Write down every part number.
 
 **What the chips tell you**
 
@@ -89,7 +89,7 @@ Look for any of these:
 **Write down:** each part's number, and whether it's there or not.
 
 **What it means**
-- **No power parts on the board:** the board gets its power through the 50-pin cable. You'll find that pin in Step 6.
+- **No power parts on the board:** the board gets its power through the 36-pin cable. You'll find that pin in Step 6.
 - **Regulators present:** the cable may carry a higher voltage (9–15 V). Note which pin feeds the regulator.
 - **7812 and 7912 together:** the board uses ±12 V.
 
@@ -140,7 +140,7 @@ For each read head connector (X, Y, Z):
 - Any pin with no beep to anything gets a **`?`**.
 - Don't guess. Leave it blank.
 
-✅ **Done when:** every one of the 50 pins is marked GND, Vcc, a signal name, or `?`.
+✅ **Done when:** every one of the 36 pins is marked GND, Vcc, a signal name, or `?`.
 
 ---
 
@@ -162,7 +162,7 @@ Claude identifies the signals and commits the pin log to the repo.
 
 | What you found | Next step |
 |---|---|
-| Line drivers or buffers that go to the read heads | **Keep the 50-pin cable.** Go to Phase 3 (power-up). |
+| Line drivers or buffers that go to the read heads | **Keep the 36-pin cable.** Go to Phase 3 (power-up). |
 | A regulator fed from the cable | Phase 3, at that **higher voltage**, not 5 V |
 | Op-amps or interpolators | Compare interpolator cost vs the IMUSB100 |
 | Microcontroller or custom chip | **Bypass the board** with custom cables, or buy the IMUSB100 |

@@ -1,11 +1,11 @@
 # Test Wiring Setup
 
 ```
- Bench supply            50-pin breakout                       CMM main board
+ Bench supply            36-pin breakout                       CMM main board
  +----------+            +------------------+                  +-----------------+
  |  +  -----|--(red)---->| Vcc (pin TBD)    |                  | Line drivers    |
  |  -  -----|--(blk)---->| GND              |                  | Scale heads x3  |
- +----------+            | A+ (X axis)      |====50-pin cable==| Probe (TP20)    |
+ +----------+            | A+ (X axis)      |====36-pin cable==| Probe (TP20)    |
                          | A- (X axis)      |                  | Air bearings    |
  Oscilloscope            | B+/B-, Z, Y/Z    |                  +-----------------+
  +----------+            | Probe trigger    |                          ^
@@ -49,7 +49,7 @@ Pin assignments are placeholders until Phase 2 continuity mapping confirms them.
 | Item | Cost |
 |---|---|
 | DMM | have |
-| 50-pin Centronics (SCSI-1) screw-terminal breakout | $25–40 |
+| 36-pin half-pitch screw-terminal breakout to mate with the Honda PCS-E36 connector | $25–40 |
 | Current-limited bench supply 0–30 V / 0–3 A | $60–100 |
 | Scope, 2–4 ch, 20 MHz+ | $100–500 |
 | USB logic analyzer 8 ch 24 MHz + PulseView | $15 |
