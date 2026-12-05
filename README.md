@@ -8,7 +8,7 @@ DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe interface and
 
 ## Status
 
-Discovery, Step 0 (inventory) in progress. Calibration floppy files are backed up in `data/calibration/00D030/`. Nameplate serial BD000030, Renishaw MH20 head confirmed. The scale board (SIC-1) connects to the PC through a 36-pin Honda PCS-E36LMD connector (not 50-pin as first assumed). Signal type not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).
+Discovery, Step 0 (inventory) in progress. Calibration floppy files are backed up in `data/calibration/00D030/`. Nameplate serial BD000030, Renishaw MH20 head confirmed. The scale board (SIC-1) connects to the PC through a 50-pin SCSI connector. Signal type not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).
 
 ## Machine
 
