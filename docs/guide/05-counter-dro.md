@@ -55,7 +55,7 @@ Updated 2026-12-05. Prices are approximate (US, before shipping). Things Ryan al
 | 0–1 | Reference sphere (ceramic or steel, ~20–25 mm, on a stem) | **Only if the machine didn't come with one.** Needed for probe qualification (Step 6) | $100–400 |
 | 0–1 | Teensy 4.1 | Fallback if Pico probe latching proves too slow | $32 |
 
-**Total:** must-haves about **$95–140**. With needle tips and the probe parts, about $110–165. A reference sphere, if needed, adds $100–400.
+**Total:** must-haves about **$95–140**. With needle tips and the probe parts, about $110–165; the RJ45 cabling option adds about $30–50. A reference sphere, if needed, adds $100–400.
 
 **Original PC cable (2026-12-05):** the plug on the original cable is a **Honda PCS-E36FA** (IDC type, confirmed when Ryan opened it; not solder cups) on a shielded cable (braid clamped in the shell). Reuse it: map it with the Step 2 cable procedure, then cut the cable at the far end and wire those conductors to the receivers. Only the populated contacts carry signals.
 
@@ -106,6 +106,30 @@ SIC-1 (12 V from bench supply)            Receiver board                        
 - **Probe:** if the probe reaches the cable through a 26C31 pair, use U1 ch4. If it turns out to be a plain contact (as OpenCMM expects: normally closed to GND), skip the receiver and wire it to GP14 with the Pico's internal pull-up.
 - OpenCMM's PIO decoder expects B on the pin right after A (GP2→GP3 etc.), so keep each A/B pair on consecutive GPIOs.
 - Keep the receiver board close to the Pico and the RS-422 pairs twisted.
+
+### Cabling option: Honda plug → RJ45 → Pico (proposal, Ryan to confirm)
+Ryan asked (2026-12-05) about running the signals from the Honda plug to the Pico over RJ45. It works well: Cat6 is twisted pairs, which is what RS-422 wants. **One shielded Cat6 (STP) cable per axis.**
+
+- **Honda end:** a small adapter box with 3 shielded RJ45 jacks, wired to the original PCS-E36FA plug (or to the cut original cable) using the Step 2 map.
+- **Pico end:** 3 RJ45 screw-terminal breakout boards on the receiver board. The 120 Ω terminations stay at the receiver end.
+- **Shield:** connect it to GND at the Pico end only. Leave it unconnected at the Honda box.
+- **Label the jacks** ("CMM X / Y / Z, not Ethernet") so nobody plugs network gear into them.
+- **12 V for the SIC-1 stays separate** (bench supply on TP23/TP21, or the cable's +12 V pin once Step 2 finds it). Don't send 12 V over these cables.
+
+**Pin table per axis cable (T568B colors; + on the striped wire)**
+
+| RJ45 pin | T568B color | Pair | Signal |
+|---|---|---|---|
+| 1 | white/orange | orange | A+ |
+| 2 | orange | orange | A− |
+| 3 | white/green | green | B+ |
+| 6 | green | green | B− |
+| 5 | white/blue | blue | Ref+ |
+| 4 | blue | blue | Ref− |
+| 7 | white/brown | brown | GND (X cable: **probe** instead, if the probe is a single-ended contact) |
+| 8 | brown | brown | GND |
+
+The three cables carry X, Y and Z. If the probe turns out to be a 26C31 differential pair (Step 2, part C), give it a 4th cable (A± pair) instead of pin 7. Use straight-through T568B patch cables, so pin 1 at one end is pin 1 at the other.
 
 ### Power from one supply
 Set the buck converter to 5.0 V *before* connecting it. Buck 5 V → Schottky diode (anode) → diode cathode → Pico **VSYS (pin 39)**; buck GND → Pico GND. The diode lets USB and the buck be connected at the same time without back-feeding each other. Buck input comes from the same 12 V that feeds the SIC-1 (TP23/TP21 for now).
