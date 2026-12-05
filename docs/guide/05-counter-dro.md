@@ -30,6 +30,13 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 4. PC: run the OpenCMM desktop app with a QM-353 machine package (0.0005 mm/count to confirm in Step 4, travel ~450 × 500 × 300 mm, axis signs from HOSEI.DEF) and use its DRO and hit log.
 5. Run the acceptance checks below and log them in `logs/`.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- OpenCMM's firmware (Pico 2, MicroPython, one PIO quadrature decoder per axis, probe IRQ latch) does what this step describes. Its NDJSON serial protocol (`dro`/`hit` messages, `PING`/`ZERO`) is what its desktop app expects.
+- The plan above starts from OpenCMM's firmware. If we fall back to a Teensy, keep the same protocol so OpenCMM's software works unchanged.
+- Add what OpenCMM lacks: AM26C32 differential receivers, a separate 12 V supply for the SIC-1, and Z/reference handling if Step 4 finds it.
+
 ## Record
 - Wiring diagram (photo + `hardware/`)
 - Firmware version/commit

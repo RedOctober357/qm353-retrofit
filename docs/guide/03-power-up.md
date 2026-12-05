@@ -26,6 +26,11 @@ Power the read heads from a bench supply without the original PC card, safely.
 6. At target voltage, verify 4.75–5.25 V at the IC supply pins. Feel for hot parts.
 7. Log voltage and steady current.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- OpenCMM powers its scales from USB 5 V. **That won't work here:** the SIC-1 needs +12 V (it makes its own 5 V), so it gets a separate current-limited supply. Share only GND with the Pico.
+
 ## Record
 - Rail voltage(s) and pins
 - Steady current

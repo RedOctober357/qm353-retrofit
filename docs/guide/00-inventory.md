@@ -23,6 +23,12 @@ Know exactly what you have before touching anything: model, serial, probe system
 5. Search the MCOSMOS 3 disc and manuals for: cable pinout, counter card model, air spec.
 6. Call Mitutoyo America with the serial. Ask for: cable pinout, scale signal type and resolution, read-head supply voltage, air pressure spec, original MPE (E and P values).
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- OpenCMM describes each machine in a `.cmm` machine package (axis travel, counts per mm, axis signs, optional STEP meshes). While you're at the machine, note the travel limits of each axis and which direction is + so the QM-353 package can be written later.
+- The Mitutoyo questions still matter: OpenCMM assumes 0.0005 mm/count; ask Mitutoyo to confirm this for the QM-353.
+
 ## Record
 - Nameplate data
 - Probe head type (MH20 / MH20i), probe, stylus, sphere

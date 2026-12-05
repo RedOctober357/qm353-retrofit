@@ -26,6 +26,11 @@ Confirm the machine moves freely on clean air and the probe system works mechani
 7. Check TP20 module seating, stylus tightness, and that it re-seats after a deflection.
 8. Leave the machine powered off, air on (if recommended) or off, in the room for 24 h. Log room temperature morning and evening.
 
+## OpenCMM check
+Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../opencmm-review.md).
+
+- Nothing in OpenCMM changes this step: it assumes a mechanically sound machine. A smooth full-travel move is also what its DRO will need.
+
 ## Record
 - Air pressure used
 - Any axis that sticks or binds
