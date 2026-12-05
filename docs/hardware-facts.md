@@ -61,7 +61,8 @@ Verified facts about the machine, the scale board and the new reader, in one pla
 | Receivers | 3× TI AM26LV32E (3.3 V). Pins: 1 = 1B, 2 = 1A, 3 = 1Y, 4 = G (high = on), 5 = 2Y, 6 = 2A, 7 = 2B, 8 = GND, 9 = 3B, 10 = 3A, 11 = 3Y, 12 = G̅ (low = on), 13 = 4Y, 14 = 4A, 15 = 4B, 16 = VCC. ±7 V common mode, fail-safe high |
 | Termination | 120 Ω across each A/B input pair; 0.1 µF per chip |
 | Pico pins | X A/B GP2/GP3, Y A/B GP6/GP7, Z A/B GP10/GP11, probe GP14 (same as OpenCMM); X/Y/Z ref GP4/GP8/GP12 (our addition) |
-| Power | 12 V supply feeds the SIC-1; a 12→5 V buck feeds Pico VSYS through a Schottky diode |
+| Enclosure | Mounted below the SIC-1 (Ryan's design): 12 V in (1.5 A slow-blow fuse, switch), short E36 jumper to the SIC-1, USB/Wi-Fi out |
+| Power | One 12 V supply feeds the SIC-1 (through the E36 jumper or a short lead) and a 12→5 V buck into Pico VSYS through a Schottky diode |
 | Counts | Expected ~0.5 µm/count (0.0005 mm, same as OpenCMM's scales); to measure in Step 5 |
 
 ## Tools on hand

@@ -42,20 +42,24 @@ Updated 2026-12-05. Prices are approximate (US, before shipping). Things Ryan al
 | 1 | 22 AWG solid hookup wire kit + female header strips | Wiring and a socket for the Pico | $15 |
 | 1 | 12 V → 5 V buck module, ≥1 A (e.g. [Pololu D24V10F5](https://www.pololu.com/product/2831) or an MP1584 board) + 1N5819 Schottky diode | Pico power from the same 12 V | $3–9 |
 | 1 | 12 V supply, ≥1 A (2 A for margin), e.g. a 12 V 2 A wall adapter or Mean Well DIN supply | Replaces the bench supply for permanent use | $12–25 |
-| 1 | 5.5 × 2.1 mm DC panel jack | 12 V into the box | $3 |
-| 1 | Micro-USB data cable (not charge-only), 2 m | Pico to PC | $5 |
-| 1 | Small project box (e.g. Hammond 1591 series, ~120 × 80 mm) | Houses the board | $10–15 |
+| 1 | 5.5 × 2.1 mm DC panel jack | 12 V into the enclosure | $3 |
+| 1 | Panel-mount fuse holder + 1.5 A slow-blow fuses (5 × 20 mm) | Input protection; slow-blow because of the SIC-1's start-up surge | $5 |
+| 1 | Panel-mount power switch (SPST, rated ≥3 A at 12 V DC) | Turns the SIC-1 and reader on together | $3–5 |
+| 1 | Honda **PCS-E36FS** plug (solder cups; or PCS-E36FA with an IDC tool) + matching PCS-E36 hood | Short jumper from the SIC-1 to the enclosure | $15–35 |
+| 1 | Panel-mount USB extension (micro-USB to the Pico, USB-B or USB-C on the panel) | USB through the enclosure wall | $5–10 |
+| 1 | USB data cable, panel to PC (up to 5 m; active extension if longer) | Pico to PC/display | $5–10 |
+| 1 | Small enclosure (e.g. Hammond 1591 series, ~120 × 80 mm) with mounting tabs | Mounted below the SIC-1 | $10–15 |
 
 **Nice to have**
 | Qty | Part | Why | Approx. |
 |---|---|---|---|
 | 1 | Needle-tip meter probes and micro-grabber clips | Safe probing of the 1.27 mm cable contacts (Step 2) | $10–20 |
 | 1 | Probe input parts: 1 kΩ + 10 nF (RC filter) and a PC817 optocoupler | Only if the probe line turns out to be something other than a plain contact or a 26C31 pair. A plain TP20 contact goes straight to GP14 (as OpenCMM does) | $3 |
-| 0–1 | Spare Honda **PCS-E36FA** plug | Only if you want to keep the original cable intact | $10–30 |
+| 0–1 | *Alternative only:* RJ45 cabling parts (3 shielded RJ45 jacks, 3 RJ45 screw-terminal breakouts, 3 STP Cat6 cables) | Only if the enclosure can't sit next to the SIC-1 | $30–50 |
 | 0–1 | Reference sphere (ceramic or steel, ~20–25 mm, on a stem) | **Only if the machine didn't come with one.** Needed for probe qualification (Step 6) | $100–400 |
 | 0–1 | Teensy 4.1 | Fallback if Pico probe latching proves too slow | $32 |
 
-**Total:** must-haves about **$95–140**. With needle tips and the probe parts, about $110–165; the RJ45 cabling option adds about $30–50. A reference sphere, if needed, adds $100–400.
+**Total:** must-haves about **$125–195** (including the Honda plug, fuse, switch and panel USB). With needle tips and the probe parts, about $140–220. A reference sphere, if needed, adds $100–400.
 
 **Original PC cable (2026-12-05):** the plug on the original cable is a **Honda PCS-E36FA** (IDC type, confirmed when Ryan opened it; not solder cups) on a shielded cable (braid clamped in the shell). Reuse it: map it with the Step 2 cable procedure, then cut the cable at the far end and wire those conductors to the receivers. Only the populated contacts carry signals.
 
@@ -107,8 +111,29 @@ SIC-1 (12 V from bench supply)            Receiver board                        
 - OpenCMM's PIO decoder expects B on the pin right after A (GP2→GP3 etc.), so keep each A/B pair on consecutive GPIOs.
 - Keep the receiver board close to the Pico and the RS-422 pairs twisted.
 
-### Cabling option: Honda plug → RJ45 → Pico (proposal, Ryan to confirm)
-Ryan asked (2026-12-05) about running the signals from the Honda plug to the Pico over RJ45. It works well: Cat6 is twisted pairs, which is what RS-422 wants. **One shielded Cat6 (STP) cable per axis.**
+### Enclosure and cabling (Ryan's design, 2026-12-05)
+One small enclosure **mounted below the SIC-1**, with just a 12 V power input and a USB (or Wi-Fi) link out to the computer/display. Ryan chose this because the original Mitutoyo cable is too long to run into a box; the original cable stays intact on the shelf.
+
+```
+ 12 V supply ──► [DC jack]──[fuse 1.5 A slow-blow]──[switch]──┬──────────────► 12 V to the SIC-1
+                         Reader enclosure (below the SIC-1)    │                (via the E36 jumper, or a
+                                                               │                 short lead to TP23/TP21)
+                                                               └─► 12→5 V buck ─► Schottky ─► Pico VSYS
+                                                                                         │
+ SIC-1 PCS-E36LMD ◄── short jumper (~6–12 in, new PCS-E36 plug) ──► 3× AM26LV32E ──► Pico 2 W GPIO
+                       A±/B±/ref± per axis, probe, GND, (+12 V, GND)                     │
+                                                                          [panel USB] ◄──┘ ──► PC / display
+                                                                          (or Wi-Fi later)
+```
+
+- **12 V to the SIC-1:** if the Step 2 map finds +12 V and GND pins on the E36 connector, feed them through the jumper (use at least two wires each for +12 V and GND). If not, run a separate short power lead to the SIC-1's 12 V input (TP23/TP21 for now).
+- **Fuse:** 1.5 A **slow-blow** (time-delay) at the input. Step 3 showed a start-up surge that held a 0.1–0.3 A limit, so a 1 A fast fuse could blow at switch-on. Running draw is ~0.24 A for the SIC-1 plus ~0.05 A for the Pico side.
+- **Switch** after the fuse, so one switch powers the SIC-1 and the reader together.
+- **Jumper:** new Honda plug, only the needed wires, twisted pairs (e.g. pairs from scrap Cat5/6). The **PCS-E36FS** (solder cups) is the easiest to wire by hand; the **PCS-E36FA** (IDC, like the original) needs an IDC press tool. Either needs its matching Honda PCS-E36 hood. Honda distributors: Electro Sonic, Online Components, Master Electronics.
+- **USB:** a panel-mount USB extension from the Pico to the enclosure wall; one cable (up to 5 m, or an active extension) to the PC. Wi-Fi later with the Pico 2 W.
+
+### Alternative cabling: Honda plug → RJ45 → Pico
+Alternative only, if the enclosure can't sit next to the SIC-1 (Ryan asked about RJ45 on 2026-12-05, then chose the enclosure design above). It works well electrically: Cat6 is twisted pairs, which is what RS-422 wants. **One shielded Cat6 (STP) cable per axis.**
 
 - **Honda end:** a small adapter box with 3 shielded RJ45 jacks, wired to the original PCS-E36FA plug (or to the cut original cable) using the Step 2 map.
 - **Pico end:** 3 RJ45 screw-terminal breakout boards on the receiver board. The 120 Ω terminations stay at the receiver end.

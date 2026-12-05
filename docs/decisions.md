@@ -10,6 +10,8 @@ Every project decision in one table, newest first. "By" says whether Ryan decide
 
 | Date | Decision | By | Reason | Where |
 |---|---|---|---|---|
+| 2026-12-05 | **Reader enclosure design:** one 12 V supply into a small enclosure mounted below the SIC-1; 12 V to the SIC-1 through the short E36 jumper (or a short separate lead if the E36 has no +12 V pin); 12→5 V buck into Pico VSYS through a Schottky; USB or Wi-Fi out to the PC/display; original cable kept on the shelf. Input fuse (1.5 A slow-blow) and power switch added by Claude | **Ryan** (fuse/switch: Claude recommendation) | The original Mitutoyo cable is too long to run into a box; wants one power input and USB/Wi-Fi out | [Step 5](guide/05-counter-dro.md) |
+| 2026-12-05 | RJ45/Cat6 cabling kept only as an alternative | Claude, following Ryan's enclosure design | Not needed with the enclosure next to the SIC-1 | Step 5 |
 | 2026-12-05 | **Proposal:** cable from the Honda plug to the Pico with 3 shielded Cat6 cables (one per axis: A±, B±, ref±, GND/probe), RJ45 jacks at the Honda end, screw-terminal breakouts at the Pico; shield grounded at the Pico end only | Claude recommendation after Ryan asked about RJ45; **Ryan to confirm** | Twisted pairs suit RS-422; cheap, standard cables | [Step 5](guide/05-counter-dro.md) |
 | 2026-12-05 | Buy the **Pico 2 W** instead of the Pico 2; USB first, wireless later | Claude recommendation after Ryan asked about the W; confirm when ordering | Same pins and firmware; keeps wireless open | [Step 5](guide/05-counter-dro.md) |
 | 2026-12-05 | Run everything from one 12 V supply (12→5 V buck for the Pico) | Claude recommendation | Pico doesn't depend on the PC's USB port | Step 5 |
