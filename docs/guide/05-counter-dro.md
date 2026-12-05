@@ -22,12 +22,12 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 ### Shopping list (Step 5 reader, aligned with OpenCMM)
 | Qty | Part | Why | Approx. |
 |---|---|---|---|
-| 2 | Raspberry Pi Pico 2 (RP2350), with headers (Pico 2 H) | OpenCMM's MCU; one spare | $5–7 each |
-| 4 | AM26LV32 quad RS-422 receiver (SOIC-16, e.g. AM26LV32EIDR) | 3.3 V receivers for 12 channels + 1 spare | $2–4 each |
+| 2 | [Raspberry Pi Pico 2](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) (RP2350), with headers (Pico 2 H) | OpenCMM's MCU; one spare | $5–7 each |
+| 4 | [AM26LV32E](https://www.ti.com/product/AM26LV32E) quad RS-422 receiver, 3.3 V (SOIC-16, e.g. AM26LV32EIDR; [datasheet](https://www.ti.com/lit/gpn/am26lv32e)) | 3.3 V receivers for 12 channels + 1 spare | $2–4 each |
 | 4 | SOIC-16 to DIP adapter boards | Lets the receivers go on a breadboard | ~$1 each |
 | 12 | 120 Ω resistors (1/4 W) | RS-422 line termination at each receiver input pair | pennies |
 | 8 | 0.1 µF ceramic capacitors | Decoupling at each receiver | pennies |
-| 1 | **Honda PCS-E36 mating plug + cover** (check the exact part against the board's PCS-E36LMD before ordering), or the original 36-pin PC cable if it is still around | Connects to the SIC-1 without cutting anything | $10–30 |
+| 1 | **Honda PCS-E36 mating plug + cover**: [PCS-E36FS](https://www.findchips.com/detail/pcs-e36fs/Honda-Tsushin-Kogyo-Co-Ltd) solder plug with a PCS-E36L… cover/shell (check the mate against the board's PCS-E36LMD with the seller before ordering), or the original 36-pin PC cable if it is still around | Connects to the SIC-1 without cutting anything | $10–30 |
 | 1 | Breadboard + jumper wires, or perfboard | Prototype | $10–15 |
 | 1 | USB cable (data, not charge-only) | Pico to PC | — |
 | — | 12 V supply | Bench supply for now; a 12 V 1 A DIN supply later | — |
