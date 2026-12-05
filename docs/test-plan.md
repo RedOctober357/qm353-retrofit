@@ -1,4 +1,12 @@
+---
+tags: [cmm, reference]
+type: reference
+status: superseded
+updated: 2026-12-05
+---
 # Test & Discovery Plan
+
+> **Superseded (2026-12-05):** kept for history. The current procedure is in the step pages ([Step 0 onward](guide/00-inventory.md)). Current facts: [Hardware Facts](hardware-facts.md).
 
 Find out what the 36-pin cable carries, get live counts and probe triggers into a PC, measure raw accuracy, then decide DIY vs buy (see README decision gate).
 
@@ -36,7 +44,7 @@ Phases 0–4 take about a weekend and cost under $300. Phase 5 is the first real
 
 ## Phase 2: Unpowered board inspection and pinout mapping
 
-Step-by-step field guide: [phase2-pin-guide.md](phase2-pin-guide.md)
+Step-by-step field guide: [Phase 2 Pin Guide](phase2-pin-guide.md)
 
 1. Pull the main board cover and photograph the board.
 2. Record IC part numbers near the cable and scale connectors.
@@ -49,11 +57,11 @@ Step-by-step field guide: [phase2-pin-guide.md](phase2-pin-guide.md)
    - Vcc → line driver Vcc (pin 16 on 26LS31/32) or regulator.
    - Scale lines → X/Y/Z read-head connectors.
    - Probe line → probe connector.
-5. Fill in `hardware/pinout.md`.
+5. Fill in [Pinout Log](../hardware/pinout.md).
 
 ## Phase 3: Controlled power-up
 
-See `docs/wiring-setup.md`.
+See [Wiring Setup](wiring-setup.md).
 
 1. Confirm rail voltage (5 V direct, higher if feeding a regulator, ±12 V if split rails).
 2. Output off; set 0–1 V, current limit ~100 mA.

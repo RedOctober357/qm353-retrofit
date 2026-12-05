@@ -1,4 +1,12 @@
+---
+tags: [cmm, reference]
+type: reference
+status: superseded
+updated: 2026-12-05
+---
 # Phase 2 Field Guide: Investigating the CMM Pins
+
+> **Superseded (2026-12-05):** kept for history. The current procedure is in Step 2 ([Step 2](guide/02-pinout.md)). Current facts: [Hardware Facts](hardware-facts.md).
 
 **Goal:** find out what the 36-pin cable carries, without powering anything.
 **Time:** 3–5 hours. Can be split over several sessions.

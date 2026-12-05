@@ -1,6 +1,8 @@
 # Firmware
 
-Planned: Teensy 4.1 scale counter and probe latch. Not started — waits on Phase 4 signal confirmation.
+> **Updated 2026-12-05:** the plan is now a Raspberry Pi Pico 2 W running OpenCMM's firmware unchanged (see [../docs/current-state.md](../docs/current-state.md) and [Step 5](../docs/guide/05-counter-dro.md)). The Teensy 4.1 requirements below are kept as the fallback if Pico probe latching proves too slow.
+
+Fallback: Teensy 4.1 scale counter and probe latch. Not started.
 
 ## Requirements
 

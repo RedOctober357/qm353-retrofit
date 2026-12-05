@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 0
+status: in-progress
+updated: 2026-12-05
+---
 # Step 0 — Inventory and documentation
 
 **Status:** 🟨 in progress · **Time:** 1–2 h · **Cost:** $0
 
-[← Guide index](README.md)
+[Overview](../../README.md) · [Current State](../current-state.md) · [01 Mechanical and Air →](01-mechanical-air.md)
 
 ## Goal
 Know exactly what you have before touching anything: model, serial, probe system, cable, software, and the calibration files.

@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 6
+status: not-started
+updated: 2026-12-05
+---
 # Step 6 — Raw accuracy baseline
 
 **Status:** ⬜ not started · **Time:** 6–10 h · **Cost:** $0 if gauges on hand
 
-[← Guide index](README.md)
+[← 05 Counter and DRO](05-counter-dro.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [07 Software →](07-software.md)
 
 ## Goal
 Measure how accurate the machine is with the new interface, before and after the error map.

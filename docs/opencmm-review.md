@@ -1,3 +1,10 @@
+---
+tags: [cmm, reference, research]
+type: reference
+status: current
+date: 2026-12-05
+updated: 2026-12-05
+---
 # OpenCMM review (what to borrow)
 
 [OpenCMM](https://github.com/jlsmachine/OpenCMM) is an open-source manual-CMM retrofit by JLS Machine LLC: a Raspberry Pi Pico 2 reads the scales and probe, and a Windows C++ desktop app does the metrology. Reviewed 2026-12-05 at commit 97c0f1c (2026-12-03). It is new and moving fast.

@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 7
+status: not-started
+updated: 2026-12-05
+---
 # Step 7 — 2.5D measurement software
 
 **Status:** ⬜ not started · **Time:** ~115–225 h · **Cost:** $0
 
-[← Guide index](README.md)
+[← 06 Accuracy Baseline](06-accuracy.md) · [Overview](../../README.md) · [Current State](../current-state.md)
 
 **Plan (Ryan, 2026-12-05): build on OpenCMM rather than writing software from scratch.** See [OpenCMM Review](../opencmm-review.md). OpenCMM already has sphere qualification, point/line/plane/circle/cylinder/slot fits, 3-2-1 and best-fit alignment, GD&T, DMIS 5.3 and PDF/CSV/QIF reports. This step becomes: configure, validate, and add what's missing for the QM-353 (error map from `CMMCOMP.DAT`, MH20 tip library, reference-mark homing), ideally contributed upstream. The time estimate below was for writing it all ourselves and should drop a lot.
 

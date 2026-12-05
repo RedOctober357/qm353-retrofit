@@ -1,8 +1,15 @@
+---
+tags: [cmm, step]
+type: step
+step: 2
+status: in-progress
+updated: 2026-12-05
+---
 # Step 2 — Unpowered board inspection and pinout map
 
 **Status:** 🟨 in progress · **Time:** 3–5 h · **Cost:** $25–40 (breakout)
 
-[← Guide index](README.md)
+[← 01 Mechanical and Air](01-mechanical-air.md) · [Overview](../../README.md) · [Current State](../current-state.md) · [03 Power-Up →](03-power-up.md)
 
 ## Goal
 Find out what the 36-pin cable carries without powering anything. The ICs near the connector tell you the signal type.
@@ -28,7 +35,7 @@ Find out what the 36-pin cable carries without powering anything. The ICs near t
    - Vcc → line driver Vcc (pin 16 on 26LS31/32) or a regulator input
    - Scale lines → X / Y / Z read-head connectors
    - Probe line → probe connector
-5. Fill in `hardware/pinout.md` (mark unknowns `?`) and the Board ICs table.
+5. Fill in [Pinout Log](../../hardware/pinout.md) (mark unknowns `?`) and the Board ICs table.
 
 ### QM-353 quick path: map from the board side (no breakout)
 Power off. Meter on continuity. The 36-pin Honda connector's pins are reachable from the solder side or by touching the contacts inside the shell with a fine probe.
@@ -49,7 +56,7 @@ Ryan's photo (2026-12-05) shows the original cable's **Honda PCS-E36FA** with th
 **Before you start**
 1. **Fine tips.** The contacts are 1.27 mm apart. Use needle tips, or tape a sewing pin to the meter probe. Never let a tip bridge two contacts when powered. A short between a 26C31 output and GND or 12 V can kill that driver.
 2. **Number the pins.** Look for tiny molded numbers at the ends of the black insulator (Honda marks 1, 18, 19, 36). If there are none, call the row nearest the cable the bottom row, and number the top row 1–18 left to right and the bottom row 19–36 left to right, with the plug held as in the photo. Write that down and take a photo so the numbering never changes.
-3. **Log the wires.** For every contact, write whether it has a wire and its color and any stripe or dot marks (this cable uses pastel colors with printed marks; pairs share a color). Put it in the cable plug table in `hardware/pinout.md`.
+3. **Log the wires.** For every contact, write whether it has a wire and its color and any stripe or dot marks (this cable uses pastel colors with printed marks; pairs share a color). Put it in the cable plug table in [Pinout Log](../../hardware/pinout.md).
 
 **A. Power off: map with continuity (does most of the work)**
 Plug the cable into the SIC-1 (cover still off). Board unpowered. Meter on continuity (beep).
@@ -80,7 +87,7 @@ Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../openc
 
 ## Record
 - Every IC part number near the connectors
-- Pin → net map in `hardware/pinout.md`
+- Pin → net map in [Pinout Log](../../hardware/pinout.md)
 - Suspected supply rail(s)
 
 ## Pass criteria

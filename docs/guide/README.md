@@ -15,4 +15,8 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⛔ stopped at ga
 | 6 | [Raw accuracy baseline](06-accuracy.md) | 6–10 h | $0 if gauges on hand | ⬜ |
 | 7 | [2.5D measurement software](07-software.md) | ~115–225 h | $0 | ⬜ |
 
-Background: [Feasibility](../feasibility.md) · [Test plan](../test-plan.md) · [Wiring setup](../wiring-setup.md) · [MH20 head](../mh20-head.md) · [Pinout log](../../hardware/pinout.md)
+Start here: [Current state](../current-state.md) · Facts: [Hardware facts](../hardware-facts.md) · [Decisions](../decisions.md) · [OpenCMM review](../opencmm-review.md) · [Log](../log.md) · [Pinout log](../../hardware/pinout.md)
+
+Historical: [Feasibility](../feasibility.md) · superseded: [Test plan](../test-plan.md) · [Phase 2 pin guide](../phase2-pin-guide.md) · [Wiring setup](../wiring-setup.md)
+
+Current reference: [MH20 head](../mh20-head.md) · [Scale interface options](../scale-interface-options.md)

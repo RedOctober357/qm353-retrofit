@@ -1,3 +1,10 @@
+---
+tags: [cmm, reference, research]
+type: reference
+status: current
+date: 2026-12-05
+updated: 2026-12-05
+---
 # Scale interface options (replace or keep the SIC-1 board?)
 
 Question (2026-12-05): is there a modern board that can replace the SIC-1 / UD1SRDABS scale interface and wire straight to the existing X/Y/Z scales and probe?
