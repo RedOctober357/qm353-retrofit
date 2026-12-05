@@ -35,7 +35,7 @@ Usable shop software: align, measure features, report pass/fail.
 - [ ] First real Strato part inspected with a report
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `07-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/07-software/` as `07-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

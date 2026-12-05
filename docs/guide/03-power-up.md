@@ -36,7 +36,7 @@ Power the read heads from a bench supply without the original PC card, safely.
 - [ ] Nothing gets hot
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `03-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/03-power-up/` as `03-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

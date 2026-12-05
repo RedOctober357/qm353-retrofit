@@ -33,7 +33,7 @@ Measure how accurate the machine is with the new interface, before and after the
 - [ ] **Decision gate, accuracy half:** raw error within ~2× machine spec over ~150 mm (with or without the map) → build the 2.5D software (Step 7). Large error the map doesn't fix → buy CMM-Manager, or re-map with a step gauge / ball plate.
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `06-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/06-accuracy/` as `06-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

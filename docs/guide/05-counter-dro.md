@@ -36,7 +36,7 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 - [ ] Fast hand traverse: no lost counts
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `05-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/05-counter-dro/` as `05-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

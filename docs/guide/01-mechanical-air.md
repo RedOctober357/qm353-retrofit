@@ -38,7 +38,7 @@ Confirm the machine moves freely on clean air and the probe system works mechani
 - [ ] Temperature stable within ~1–2 °C
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `01-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/01-mechanical-air/` as `01-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

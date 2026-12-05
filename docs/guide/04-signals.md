@@ -23,7 +23,7 @@ Confirm the scale signal type, resolution and probe trigger. This decides DIY vs
 4. Probe line: deflect the stylus; record trigger edge, levels, and any chatter on trigger and reseat.
 5. Connect the logic analyzer to all A/B lines + probe. Use PulseView's quadrature decoder to check direction and count continuity.
 6. Resolution: move a known distance; decoded counts (4×) ÷ distance = counts/mm. Expect ~0.5 µm/count — confirm with Mitutoyo's answer from Step 0.
-7. Save scope screenshots to `docs/guide/images/04-*` and captures to `logs/`.
+7. Save scope screenshots to `docs/guide/images/04-signals/` and captures to `logs/`.
 
 ## Record
 - Signal type per axis (TTL / RS-422 / 1 Vpp / serial)
@@ -35,7 +35,7 @@ Confirm the scale signal type, resolution and probe trigger. This decides DIY vs
 - [ ] **Decision gate, signal half:** quadrature (TTL or RS-422) on all 3 axes and a readable probe trigger → continue to Step 5. Analog 1 Vpp → price an interpolator vs the $5k retrofit. Serial/proprietary → buy CMM-Manager or the original card.
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `04-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/04-signals/` as `04-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

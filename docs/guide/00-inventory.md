@@ -30,12 +30,12 @@ Know exactly what you have before touching anything: model, serial, probe system
 - Where the backups live
 
 ## Pass criteria
-- [ ] All photos taken and committed to `docs/guide/images/00-*`
+- [ ] All photos taken and committed to `docs/guide/images/00-inventory/`
 - [ ] Calibration files backed up in 2 places
 - [ ] Probe head type confirmed
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `00-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/00-inventory/` as `00-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|

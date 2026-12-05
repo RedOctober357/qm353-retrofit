@@ -42,7 +42,7 @@ Find out what the 50-pin cable carries without powering anything. The ICs near t
 - [ ] Signal type hypothesis from the ICs
 
 ## Results
-_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `images/` as `02-<description>.jpg` and link them here._
+_Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/02-pinout/` as `02-<description>.jpg` and link them here._
 
 | Date | Notes |
 |---|---|
