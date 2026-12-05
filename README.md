@@ -15,11 +15,11 @@ Discovery, Step 0 (inventory) in progress. Calibration floppy files are backed u
 | Item | Value |
 |---|---|
 | Model | Mitutoyo QM-353 (manual, air bearing) |
-| Serial | 00D030 |
+| Serial | BD000030 (nameplate); 00D030 in the MCOSMOS files |
 | Envelope | ~450 × 500 × 300 mm (from qmm353.ELE) |
 | Original software | MCOSMOS 3 |
 | Original interface | ISA counter card, QMM-300 series, 0x300 / IRQ5 |
-| Probe head | Renishaw MH20 (confirm MH20 vs MH20i) |
+| Probe head | Renishaw MH20 (confirmed, not MH20i) |
 | Probe | TP20 (confirm) |
 
 ## Layout
