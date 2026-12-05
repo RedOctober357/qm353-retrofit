@@ -6,6 +6,50 @@ Connector: Honda PCS-E36LMD, 36-pin half-pitch, CMM side.
 
 > **Update 2026-12-05 (Step 0 photos):** the connector on the CMM's scale board (SIC-1 / UD1SRDABS) is a **Honda PCS-E36LMD, 36 pins** (half-pitch), confirmed by Ryan. Rows 37–50 below are unused. Board connectors: CN1 X scale, CN4 Y scale, CN7 Z scale, CN10 TF (probe), CN100 cable to the chassis. Power test points: TP22 +5 V, TP21 GND, TP23 +12 V (COSEL ZUS3 1205, 12 V in → 5 V out), so the board likely takes +12 V over the PC cable. Line drivers at the connector: U17/U18/U19 = TI 26C31 (RS-422). Trace each 26C31 output pin (pins 2/3, 6/5, 10/11, 14/13 = 1Y/1Z … 4Y/4Z) to the 36-pin connector; Vcc is pin 16, GND pin 8.
 
+## Cable plug map (PCS-E36FA, fill in)
+From the Step 2 cable procedure. Contact numbering: as written down and photographed before probing. + outputs are 26C31 pins 2/6/10/14, − outputs pins 3/5/11/13.
+
+| Pin | Wire color / marks | Beeps to (TP21 / TP23 / U17–U19 pin / CN10) | + or − | Signal (X A, X B, X ref, Y…, probe, GND, +12 V) | Level at rest (V) | Notes |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+| 11 | | | | | | |
+| 12 | | | | | | |
+| 13 | | | | | | |
+| 14 | | | | | | |
+| 15 | | | | | | |
+| 16 | | | | | | |
+| 17 | | | | | | |
+| 18 | | | | | | |
+| 19 | | | | | | |
+| 20 | | | | | | |
+| 21 | | | | | | |
+| 22 | | | | | | |
+| 23 | | | | | | |
+| 24 | | | | | | |
+| 25 | | | | | | |
+| 26 | | | | | | |
+| 27 | | | | | | |
+| 28 | | | | | | |
+| 29 | | | | | | |
+| 30 | | | | | | |
+| 31 | | | | | | |
+| 32 | | | | | | |
+| 33 | | | | | | |
+| 34 | | | | | | |
+| 35 | | | | | | |
+| 36 | | | | | | |
+
+## Board-side log (original table)
+
 | Pin | Board net / IC pin | Function | Level | Notes |
 | --- | ------------------ | -------- | ----- | ----- |
 | 1   |                    |          |       |       |
