@@ -38,6 +38,52 @@ Total roughly **$40–60** without the supply or a spare plug.
 
 ![05-pc-cable-plug-pcs-e36fa.jpg](images/05-counter-dro/05-pc-cable-plug-pcs-e36fa.jpg)
 
+### Receiver wiring (breadboard or perfboard, no PCB needed)
+Three AM26LV32E chips turn the SIC-1's RS-422 pairs into 3.3 V logic for the Pico 2. Pinout and enable logic checked against the TI AM26LV32E datasheet (SOIC-16; use SOIC-to-DIP adapters on a breadboard).
+
+**AM26LV32E pins:** 1 = 1B (−), 2 = 1A (+), 3 = 1Y (out), 4 = G (enable, active high), 5 = 2Y, 6 = 2A, 7 = 2B, 8 = GND, 9 = 3B, 10 = 3A, 11 = 3Y, 12 = G̅ (enable, active low), 13 = 4Y, 14 = 4A, 15 = 4B, 16 = VCC (3.0–3.6 V).
+
+**Every chip:** VCC (16) → Pico 3V3 OUT (pin 36). GND (8) → Pico GND (pin 38). **G (4) → 3V3 and G̅ (12) → GND** (outputs always on). 0.1 µF from pin 16 to pin 8, right at the chip. Inputs accept ±7 V common mode, so the SIC-1's 5 V RS-422 goes straight in; an open input reads high (fail-safe).
+
+**Every pair:** SIC-1 26C31 "Y" (+) wire → receiver A, "Z" (−) wire → receiver B, and a **120 Ω resistor across A and B** at the receiver. Output Y → Pico GPIO directly (push-pull 3.3 V, no pull-up needed).
+
+**Ground:** connect SIC-1 GND (a GND pin found in Step 2, or TP21) to the Pico/receiver GND once. Cable shield to ground at one end only.
+
+```
+SIC-1 (12 V from bench supply)            Receiver board                         Pico 2
+ 36-pin Honda / original cable
+  X A+ ──────────────┐                    U1 AM26LV32E
+                     ├─[120Ω]─  1A(2) / 1B(1) ──► 1Y(3) ───────────────────────── GP2  (pin 4)
+  X A− ──────────────┘
+  X B± ──────────────[120Ω]─── 2A(6) / 2B(7) ──► 2Y(5) ───────────────────────── GP3  (pin 5)
+  X ref± ────────────[120Ω]─── 3A(10)/ 3B(9) ──► 3Y(11) ──────────────────────── GP4  (pin 6)
+  Probe± ────────────[120Ω]─── 4A(14)/ 4B(15)──► 4Y(13) ──────────────────────── GP14 (pin 19)
+                               VCC(16) ── 3V3 OUT (pin 36) ── G(4)
+                               GND(8)  ── GND (pin 38) ────── G̅(12)
+  Y A±, Y B±, Y ref± ── U2 (same layout) ── GP6 (pin 9), GP7 (pin 10), GP8 (pin 11)
+  Z A±, Z B±, Z ref± ── U3 (same layout) ── GP10 (pin 14), GP11 (pin 15), GP12 (pin 16)
+  GND ───────────────────────────────────── common GND ─────────────────────── GND
+```
+
+**GPIO assignment** (A/B and probe match OpenCMM's firmware; reference marks are our addition)
+
+| Signal | Receiver | Pico 2 GPIO (pin) | OpenCMM |
+|---|---|---|---|
+| X A / X B | U1 ch1 / ch2 | GP2 (4) / GP3 (5) | same |
+| X ref | U1 ch3 | GP4 (6) | not used by OpenCMM |
+| Probe | U1 ch4 (or direct, see below) | GP14 (19) | same |
+| Y A / Y B | U2 ch1 / ch2 | GP6 (9) / GP7 (10) | same |
+| Y ref | U2 ch3 | GP8 (11) | not used by OpenCMM |
+| Z A / Z B | U3 ch1 / ch2 | GP10 (14) / GP11 (15) | same |
+| Z ref | U3 ch3 | GP12 (16) | not used by OpenCMM |
+| Spare | U2 ch4, U3 ch4 | — | — |
+
+**Notes**
+- Which cable pins are A/B/ref for each axis comes from the Step 2 mapping. If an axis counts backwards, swap that axis's A and B wires (or flip the axis sign in the machine package).
+- **Probe:** if the probe reaches the cable through a 26C31 pair, use U1 ch4. If it turns out to be a plain contact (as OpenCMM expects: normally closed to GND), skip the receiver and wire it to GP14 with the Pico's internal pull-up.
+- OpenCMM's PIO decoder expects B on the pin right after A (GP2→GP3 etc.), so keep each A/B pair on consecutive GPIOs.
+- Keep the receiver board close to the Pico and the RS-422 pairs twisted.
+
 ## Safety
 - Supply scale power from the rail confirmed in Step 3, with current limit.
 - Latch in hardware/MCU, never on the PC: 100 µs USB jitter ≈ 1 µm at 10 mm/s.
