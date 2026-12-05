@@ -1,5 +1,5 @@
 ---
-tags: [cmm, status]
+tags: [cmm, state, status]
 type: state
 updated: 2026-12-05
 ---

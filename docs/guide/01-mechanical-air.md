@@ -45,9 +45,9 @@ Compare with Ryan's friend's open-source retrofit; see [OpenCMM Review](../openc
 - Room temperature range over 24 h
 
 ## Pass criteria
-- [ ] All 3 axes move full travel smoothly on air
+- [x] All 3 axes move full travel smoothly on air
 - [ ] Probe triggers and reseats
-- [ ] Temperature stable within ~1–2 °C
+- [x] Temperature stable within ~1–2 °C
 
 ## Results
 _Fill in when the step is done: date, what was found, measured values, problems and fixes. Add photos to `docs/guide/images/01-mechanical-air/` as `01-<description>.jpg` and link them here._
