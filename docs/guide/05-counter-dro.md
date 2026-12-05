@@ -4,6 +4,8 @@
 
 [← Guide index](README.md)
 
+**Read first:** [Scale Interface Options](../scale-interface-options.md) (keep the SIC-1 or read the scales directly) and [OpenCMM Review](../opencmm-review.md) (Pico 2 firmware and software to reuse).
+
 ## Goal
 Get live XYZ counts and hardware-latched probe points into a PC.
 
