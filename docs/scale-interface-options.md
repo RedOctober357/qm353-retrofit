@@ -33,6 +33,8 @@ Z head label (photo `00-z-read-head-srd`, 2026-12-05): Mitutoyo **SRD HEAD**, "1
 
 **Update 2026-12-05:** Ryan found that Google's AI answer describes the 908926 as an analog sinusoidal (1 Vpp-style) quadrature head. Recorded as **likely analog 1 Vpp (unverified, per Google AI; no datasheet)**. It matches the board evidence. Confirm level and pitch with the Step 4 scope check before buying anything.
 
+**Confirmed 2026-12-05 (Step 4 scope):** a board A/B test point shows smooth sine waves, ~1.58 Vpp on a ~2 V DC offset, frequency following hand speed (~7 Hz). **The heads are analog sin/cos**; the SIC-1 interpolates them. (Which test point/axis: see Step 4 Results.)
+
 ## If the heads are analog: three ways forward
 
 The grating pitch decides how much interpolation is needed: to reach the original ~0.5 µm per count, a 20 µm pitch needs ×10 interpolation with 4× quadrature counting (×40 total edges per period); a 40 µm pitch needs ×20. Step 4 gives the counts per mm through the SIC-1, which pins this down.
@@ -70,9 +72,9 @@ The grating pitch decides how much interpolation is needed: to reach the origina
 
 Possible, but how hard depends on one fact that Step 4 settles: what the read heads put out on CN1/CN4/CN7.
 
-**Case 1: the heads output digital square-wave A/B (less likely, given the trim pots and comparator).** Easy. Each axis needs a 5 V supply and either an RS-422 receiver (AM26C32, if differential) or a level shift (if single-ended 5 V TTL). A Pico 2 counts them in PIO exactly as OpenCMM does. The SIC-1 can go.
+**Case 1: the heads output digital square-wave A/B (ruled out 2026-12-05: the scope shows sine waves).** Easy. Each axis needs a 5 V supply and either an RS-422 receiver (AM26C32, if differential) or a level shift (if single-ended 5 V TTL). A Pico 2 counts them in PIO exactly as OpenCMM does. The SIC-1 can go.
 
-**Case 2: the heads output analog sin/cos (most likely).** A Pico alone is not enough:
+**Case 2: the heads output analog sin/cos (confirmed 2026-12-05).** A Pico alone is not enough:
 
 - **Comparators only** (e.g. LM339/TLV3502 per channel, like the board's C339G) turn sin/cos into square A/B, but that gives just 4 counts per grating period. On a ~20 µm grating that is ~5 µm per count, 10× coarser than the ~0.5 µm the machine was built for. Not good enough for a CMM.
 - **Interpolator IC per axis** (e.g. iC-Haus iC-NQC or iC-MNF; sin/cos in, A/B quadrature out, with built-in offset/gain/phase calibration): this is the real replacement for the MN181 chips. Roughly $20–40 per chip or ~$100–300 per eval board, plus a custom PCB. The Pico then counts the interpolated A/B in PIO. Needs the head's signal amplitude and DC offset to fall within the chip's input range.

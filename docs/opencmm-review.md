@@ -15,7 +15,7 @@
 
 ## Does it fit the QM-353?
 
-- **Directly on the Mitutoyo scales: no.** It expects digital A/B. The QM-353 heads are most likely analog sin/cos, interpolated by the SIC-1 (see Scale Interface Options). OpenCMM has no analog front end or interpolation.
+- **Directly on the Mitutoyo scales: no.** It expects digital A/B. The QM-353 heads are analog sin/cos (confirmed by scope 2026-12-05), interpolated by the SIC-1 (see Scale Interface Options). OpenCMM has no analog front end or interpolation.
 - **Behind the SIC-1: yes, almost as-is.** The SIC-1 outputs RS-422 through 26C31 drivers. Put AM26C32 receivers between the 36-pin Honda connector and the Pico (don't feed RS-422 straight into GPIO), map A/B per axis to GP2/3, 6/7, 10/11, and the probe to GP14. Then the firmware and the desktop app work unchanged, apart from a QM-353 machine package.
 
 ## What to borrow
@@ -43,9 +43,9 @@
 | Firmware and serial protocol | PIO 4× decoder, hard-IRQ probe latch, NDJSON `dro`/`hit`, `PING`/`ZERO`, 115200 baud | Start from it | **Same.** Lets the OpenCMM app run unchanged. |
 | Pin map | X GP2/3, Y GP6/7, Z GP10/11, probe GP14 | Same pins | **Same.** |
 | Scale signal input | A+/B+ single-ended into GPIO with pull-ups | AM26C32 receivers on A/B (and probe/reference) | **Different.** Our source is the SIC-1's 26C31 RS-422 outputs; receivers keep the noise immunity and keep 5 V differential levels off the Pico pins. |
-| Scales | Renishaw digital readheads, wired straight to the Pico | Mitutoyo heads, most likely analog, read through the SIC-1 | **Different (for now).** Revisit after Step 4: if the heads are digital, drop the SIC-1 and wire them like OpenCMM. |
+| Scales | Renishaw digital readheads, wired straight to the Pico | Mitutoyo heads, analog sin/cos (confirmed by scope 2026-12-05), read through the SIC-1 | **Different by necessity.** Step 4 showed the heads are analog, so the SIC-1 stays (OpenCMM can't read sin/cos). |
 | Scale power | USB VBUS 5 V | Separate current-limited 12 V supply for the SIC-1 | **Different.** The SIC-1 needs 12 V (COSEL 12→5 V converter). |
-| Analog heads (likely: SRD 908926, 1 Vpp per Google AI, unverified) | Not handled (Renishaw digital heads) | Keep the SIC-1; if removed, a Heidenhain IBV/EXE box or iC-Haus interpolator per axis, not ADC on the Pico (LinuxCNC forum experience) | **Different by necessity.** OpenCMM has no analog front end; whatever we add should output A/B into the same Pico pins so the firmware stays the same. |
+| Analog heads (SRD 908926; sine confirmed by scope 2026-12-05, ~1.6 Vpp at the board test point) | Not handled (Renishaw digital heads) | Keep the SIC-1; if removed, a Heidenhain IBV/EXE box or iC-Haus interpolator per axis, not ADC on the Pico (LinuxCNC forum experience) | **Different by necessity.** OpenCMM has no analog front end; whatever we add should output A/B into the same Pico pins so the firmware stays the same. |
 | Reference marks | Not used | Capture if the SIC-1 outputs them | **Addition.** Needed for a repeatable machine zero and an error map; offer upstream. |
 | Desktop software | OpenCMM Studio (Qt/OCCT, Windows) | Use it (Step 7) | **Same.** Replaces most of our own 2.5D software plan. |
 | Error compensation | None | Add (decode `CMMCOMP.DAT` or refit) | **Addition.** The QM-353 had a Mitutoyo error map; offer upstream. |
