@@ -33,7 +33,7 @@ Z head label (photo `00-z-read-head-srd`, 2026-12-05): Mitutoyo **SRD HEAD**, "1
 
 **Update 2026-12-05:** Ryan found that Google's AI answer describes the 908926 as an analog sinusoidal (1 Vpp-style) quadrature head. Recorded as **likely analog 1 Vpp (unverified, per Google AI; no datasheet)**. It matches the board evidence. Confirm level and pitch with the Step 4 scope check before buying anything.
 
-**First scope look 2026-12-05 (Step 4):** TP5 showed sine-like waves, ~1.58 Vpp on a ~2 V DC offset, but Ryan found the trace erratic: tapping the CMM made it jump. **Likely analog, not yet confirmed**, pending a steady-motion test (see Step 4 Results). Later the same night, TP5 at 5 ms/div during motion showed a smooth ~840 mVpp swing around ~2.5 V with no square edges: strong evidence of analog sin/cos.
+**First scope look 2026-12-05 (Step 4):** TP5 showed sine-like waves, ~1.58 Vpp on a ~2 V DC offset, but Ryan found the trace erratic: tapping the CMM made it jump. **Likely analog, not yet confirmed**, pending a steady-motion test (see Step 4 Results). Later the same night, TP5 at 5 ms/div during motion showed a smooth ~840 mVpp swing around ~2.5 V with no square edges: strong evidence of analog sin/cos. **Confirmed the same night:** moving X, TP5 showed a clean sine ~1.76 Vpp at 747 Hz centered near 2.5 V. The heads are analog sin/cos.
 
 ## If the heads are analog: three ways forward
 
@@ -72,9 +72,9 @@ The grating pitch decides how much interpolation is needed: to reach the origina
 
 Possible, but how hard depends on one fact that Step 4 settles: what the read heads put out on CN1/CN4/CN7.
 
-**Case 1: the heads output digital square-wave A/B (less likely: first scope look at TP5 shows sine-like waves, not yet confirmed).** Easy. Each axis needs a 5 V supply and either an RS-422 receiver (AM26C32, if differential) or a level shift (if single-ended 5 V TTL). A Pico 2 counts them in PIO exactly as OpenCMM does. The SIC-1 can go.
+**Case 1: the heads output digital square-wave A/B (ruled out 2026-12-05: TP5 shows a clean sine while moving X).** Easy. Each axis needs a 5 V supply and either an RS-422 receiver (AM26C32, if differential) or a level shift (if single-ended 5 V TTL). A Pico 2 counts them in PIO exactly as OpenCMM does. The SIC-1 can go.
 
-**Case 2: the heads output analog sin/cos (likely, pending a steady-motion scope test).** A Pico alone is not enough:
+**Case 2: the heads output analog sin/cos (confirmed 2026-12-05).** A Pico alone is not enough:
 
 - **Comparators only** (e.g. LM339/TLV3502 per channel, like the board's C339G) turn sin/cos into square A/B, but that gives just 4 counts per grating period. On a ~20 µm grating that is ~5 µm per count, 10× coarser than the ~0.5 µm the machine was built for. Not good enough for a CMM.
 - **Interpolator IC per axis** (e.g. iC-Haus iC-NQC or iC-MNF; sin/cos in, A/B quadrature out, with built-in offset/gain/phase calibration): this is the real replacement for the MN181 chips. Roughly $20–40 per chip or ~$100–300 per eval board, plus a custom PCB. The Pico then counts the interpolated A/B in PIO. Needs the head's signal amplitude and DC offset to fall within the chip's input range.
@@ -99,7 +99,7 @@ Possible, but how hard depends on one fact that Step 4 settles: what the read he
 | Risk | Low; factory trim kept | Low | High; must reverse-engineer head power, levels and pinout and redo the trim |
 | Time | Days | Days | Weeks |
 
-**How to find out before buying anything:** power the SIC-1 from a current-limited 12 V supply (Step 3), then scope the A/B test points (TP4/TP5, TP10/11, TP16/17; axis mapping to confirm) and the CN1/CN4/CN7 pins while moving X slowly (Step 4). Clean sine waves at the test points mean Case 2; square waves on the CN1 pins mean Case 1. Also measure the supply voltage and current on the CN1 power pins. This uses the SIC-1 as a test fixture, so keep it intact either way.
+**How to find out before buying anything:** power the SIC-1 from a current-limited 12 V supply (Step 3), then scope the A/B test points (TP4/TP5 = X; TP10/11 and TP16/17 = Y/Z, to map) and the CN1/CN4/CN7 pins while moving X slowly (Step 4). Clean sine waves at the test points mean Case 2; square waves on the CN1 pins mean Case 1. Also measure the supply voltage and current on the CN1 power pins. This uses the SIC-1 as a test fixture, so keep it intact either way.
 
 ## Recommendation
 
