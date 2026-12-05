@@ -19,23 +19,38 @@ Get live XYZ counts and hardware-latched probe points into a PC.
 - Breadboard/perfboard, connectors
 - Windows PC for OpenCMM (or Python for quick tests)
 
-### Shopping list (Step 5 reader, aligned with OpenCMM)
+### Complete buy list (everything to finish the job, aligned with OpenCMM)
+Updated 2026-12-05. Prices are approximate (US, before shipping). Things Ryan already has: FNIRSI 2C53T scope, Klein MM450 meter, SPS-3010 bench supply, the original PC cable and plug, a Windows PC.
+
+**Must have**
 | Qty | Part | Why | Approx. |
 |---|---|---|---|
-| 2 | [Raspberry Pi Pico 2 W](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) (RP2350 + Wi-Fi/Bluetooth), with headers (Pico 2 WH) | OpenCMM's MCU; one spare. Same pins and firmware as the Pico 2; the W adds wireless for later (see below) | $7–8 each |
-| 4 | [AM26LV32E](https://www.ti.com/product/AM26LV32E) quad RS-422 receiver, 3.3 V (SOIC-16, e.g. AM26LV32EIDR; [datasheet](https://www.ti.com/lit/gpn/am26lv32e)) | 3.3 V receivers for 12 channels + 1 spare | $2–4 each |
-| 4 | SOIC-16 to DIP adapter boards | Lets the receivers go on a breadboard | ~$1 each |
-| 12 | 120 Ω resistors (1/4 W) | RS-422 line termination at each receiver input pair | pennies |
-| 8 | 0.1 µF ceramic capacitors | Decoupling at each receiver | pennies |
-| 0–1 | **Optional:** spare Honda **PCS-E36FA** plug (the same part as the original PC cable's plug). Not needed: the original cable and its PCS-E36FA plug are available (photo below), so reuse that plug or tap the cable. | Spare only | $10–30 |
-| 1 | Breadboard + jumper wires, or perfboard | Prototype | $10–15 |
-| 1 | USB cable (data, not charge-only) | Pico to PC | — |
-| — | 12 V supply | Bench supply for now; a 12 V 1 A DIN supply later | — |
-| 1 | 12 V → 5 V buck converter module (≥1 A, e.g. an LM2596 or MP1584 board) + 1 Schottky diode (e.g. 1N5819) | Runs the Pico from the SIC-1's 12 V supply, so one supply powers everything and the Pico runs without a PC USB port | $2–5 |
+| 2 | [Raspberry Pi Pico 2 WH](https://www.raspberrypi.com/products/raspberry-pi-pico-2/) (Pico 2 W with headers) | The reader (OpenCMM's MCU) plus a spare. The W adds wireless for later | $8 each |
+| 4 | [AM26LV32E](https://www.ti.com/product/AM26LV32E) quad RS-422 receiver, SOIC-16 (AM26LV32EIDR, [Digi-Key](https://www.digikey.com/en/products/result?keywords=AM26LV32EIDR)) | 3 for 12 channels, 1 spare | $2–4 each |
+| 4 | SOIC-16 to DIP adapter boards (e.g. [Adafruit 1207](https://www.adafruit.com/product/1207), 3-pack) | Puts the receivers on a breadboard or perfboard | $3 per 3-pack |
+| 1 | Resistor kit with 120 Ω and 10 kΩ (or 15× 120 Ω) | 120 Ω termination across each pair | $5–10 |
+| 1 | Ceramic capacitor kit with 0.1 µF (or 10× 0.1 µF) | Decoupling at each chip | $5–10 |
+| 1 | Half-size breadboard + jumper wires | First build and testing | $10–15 |
+| 1 | Perfboard (e.g. [Adafruit Perma-Proto half size](https://www.adafruit.com/product/1609)) | Permanent build once it works | $5–10 |
+| 1 | 22 AWG solid hookup wire kit + female header strips | Wiring and a socket for the Pico | $15 |
+| 1 | 12 V → 5 V buck module, ≥1 A (e.g. [Pololu D24V10F5](https://www.pololu.com/product/2831) or an MP1584 board) + 1N5819 Schottky diode | Pico power from the same 12 V | $3–9 |
+| 1 | 12 V supply, ≥1 A (2 A for margin), e.g. a 12 V 2 A wall adapter or Mean Well DIN supply | Replaces the bench supply for permanent use | $12–25 |
+| 1 | 5.5 × 2.1 mm DC panel jack | 12 V into the box | $3 |
+| 1 | Micro-USB data cable (not charge-only), 2 m | Pico to PC | $5 |
+| 1 | Small project box (e.g. Hammond 1591 series, ~120 × 80 mm) | Houses the board | $10–15 |
 
-Total roughly **$40–60** without the supply or a spare plug.
+**Nice to have**
+| Qty | Part | Why | Approx. |
+|---|---|---|---|
+| 1 | Needle-tip meter probes and micro-grabber clips | Safe probing of the 1.27 mm cable contacts (Step 2) | $10–20 |
+| 1 | Probe input parts: 1 kΩ + 10 nF (RC filter) and a PC817 optocoupler | Only if the probe line turns out to be something other than a plain contact or a 26C31 pair. A plain TP20 contact goes straight to GP14 (as OpenCMM does) | $3 |
+| 0–1 | Spare Honda **PCS-E36FA** plug | Only if you want to keep the original cable intact | $10–30 |
+| 0–1 | Reference sphere (ceramic or steel, ~20–25 mm, on a stem) | **Only if the machine didn't come with one.** Needed for probe qualification (Step 6) | $100–400 |
+| 0–1 | Teensy 4.1 | Fallback if Pico probe latching proves too slow | $32 |
 
-**Original PC cable (2026-12-05):** the plug on the original cable is a **Honda PCS-E36FA** with solder cups and a shielded cable (foil/braid clamped in the shell). Reuse it: open the shell and either solder the receiver wiring to the cut cable end or tap the cups. Only the populated cups carry signals, so note which cup numbers have wires; that narrows the Step 2 pin mapping to those pins.
+**Total:** must-haves about **$95–140**. With needle tips and the probe parts, about $110–165. A reference sphere, if needed, adds $100–400.
+
+**Original PC cable (2026-12-05):** the plug on the original cable is a **Honda PCS-E36FA** (IDC type, confirmed when Ryan opened it; not solder cups) on a shielded cable (braid clamped in the shell). Reuse it: map it with the Step 2 cable procedure, then cut the cable at the far end and wire those conductors to the receivers. Only the populated contacts carry signals.
 
 ![05-pc-cable-plug-pcs-e36fa.jpg](images/05-counter-dro/05-pc-cable-plug-pcs-e36fa.jpg)
 
