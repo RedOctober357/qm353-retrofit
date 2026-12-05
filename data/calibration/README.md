@@ -1,6 +1,14 @@
 # Recovered Calibration Files
 
-Copy the files recovered from the QM-353 maintenance floppy here. Keep the originals unmodified; work on copies.
+Files recovered from the QM-353 maintenance floppy (serial 00D030), copied 2026-12-05 from the Google Drive backup (`CMM Files/QM-353 Floppy`, made 2026-09-09). They are in `00D030/`, laid out as on the floppy, with original file dates kept. `00D030/SHA256SUMS` lists checksums. **Do not edit these files**; work on copies elsewhere.
+
+```
+00D030/                 floppy root: CMMCOMP.DAT, DPROCUST.FIL, COMP2FD/HD.BAT, KENSAFD/HD.BAT
+00D030/cdf/             cmmcomp.dat, QMM353.MDF, qmm353.ELE, HOSEI.def, cmmmod.c
+00D030/00D030/          raw calibration records (TMP*.TMP) plus CMMCOMP.DAT, HOSEIE.DEF, QMM353.ELE/.MDF, PMEM.DEF, CMMMOD.C
+```
+
+All three copies of `CMMCOMP.DAT` are identical. The `.BAT` files are the Mitutoyo scripts that copied compensation and config files from the floppy to the PC hard disk.
 
 | File | Contents |
 |---|---|

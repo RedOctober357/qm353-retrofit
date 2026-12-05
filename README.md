@@ -8,7 +8,7 @@ DIY retrofit of a Mitutoyo QM-353 manual CMM: a modern scale/probe interface and
 
 ## Status
 
-Discovery. Signal type on the 50-pin cable is not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).
+Discovery, Step 0 (inventory) in progress. Calibration floppy files are backed up in `data/calibration/00D030/`. Signal type on the 50-pin cable is not yet confirmed. See [docs/test-plan.md](docs/test-plan.md).
 
 ## Machine
 

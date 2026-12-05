@@ -1,6 +1,6 @@
 # Step 0 — Inventory and documentation
 
-**Status:** ⬜ not started · **Time:** 1–2 h · **Cost:** $0
+**Status:** 🟨 in progress · **Time:** 1–2 h · **Cost:** $0
 
 [← Guide index](README.md)
 
@@ -31,7 +31,7 @@ Know exactly what you have before touching anything: model, serial, probe system
 
 ## Pass criteria
 - [ ] All photos taken and committed to `docs/guide/images/00-inventory/`
-- [ ] Calibration files backed up in 2 places
+- [x] Calibration files backed up in 2 places
 - [ ] Probe head type confirmed
 
 ## Results
@@ -39,4 +39,4 @@ _Fill in when the step is done: date, what was found, measured values, problems 
 
 | Date | Notes |
 |---|---|
-| | |
+| 2026-12-05 | Started Step 0. Floppy backup (70 files) copied from Google Drive (`CMM Files/QM-353 Floppy`) to the repo at `data/calibration/00D030/`, original dates kept, with SHA256 checksums. Backups now in 2 places: Drive and GitHub. All 3 copies of `CMMCOMP.DAT` are identical. |
