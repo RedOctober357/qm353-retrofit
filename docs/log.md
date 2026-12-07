@@ -1,12 +1,13 @@
 ---
 tags: [cmm, log]
 type: log
-updated: 2026-12-05
+updated: 2026-12-07
 ---
 # CMM Retrofit Log
 
 Dated work log for the whole project, newest first. Add new entries at the top; never rewrite or delete old ones (corrections go in a new entry). Start-of-session context is in [Current State](current-state.md).
 
+- 2026-12-07 — Wrote the [Pin Measurement Plan](pin-measurement-plan.md) (Ryan asked for exactly how to measure each pin, then for a best guess from the board photos). Power-off continuity from the 26C31 output legs first (TP5 won't beep through: it's pre-interpolator analog), then a power-on axis check. Best guess: 9 pairs used (FL28–FL36), one 26C31 per axis with A/B/Z, chip pin 1 at the label end, +12 V and GND on the connector, GND checked against TP21 not the shell. Housekeeping: the `Reference/` folder had moved under `Steps/` in an Obsidian backup (links broke), moved back; Step 5 had been overwritten by an older copy in the 2026-12-06 23:48 backup (enclosure design and frontmatter lost), restored from 2026-12-05.
 - 2026-12-05 — Ryan's reader design: small enclosure mounted below the SIC-1, one 12 V input (fused 1.5 A slow-blow, switched) powering the SIC-1 through a short E36 jumper and the Pico through a buck, USB/Wi-Fi out. Original cable stays on the shelf. Block diagram and buy list (Honda plug + hood, fuse, switch, panel USB) added to Step 5; RJ45 kept as an alternative.
 - 2026-12-05 — Ryan asked about RJ45 from the Honda plug to the Pico. Added a proposed cabling option to Step 5 (3 shielded Cat6 cables, one per axis, T568B pin table), its parts to the buy list, and a proposal row in Decisions for Ryan to confirm.
 - 2026-12-05 — Reorganized the CMM notes for AI reading (Ryan asked): new [Current State](current-state.md) (entry point), [Hardware Facts](hardware-facts.md), [Decisions](decisions.md) and this Log (moved out of the overview, entries unchanged). Overview is now the index. Consistent frontmatter (type, status, updated) on every note; Test Plan, Phase 2 Pin Guide and Wiring Setup marked superseded, Feasibility historical. Sync now mirrors the new notes and turns wikilinks into working repo links.
