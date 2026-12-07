@@ -27,6 +27,7 @@ Steps 0–3 in progress, Step 4 done. The SIC-1 board powers up (12.00 V, 0.238 
 | `docs/opencmm-review.md`, `docs/scale-interface-options.md`, `docs/mh20-head.md` | Current reference | Generated from the vault |
 | `docs/feasibility.md` | Original study (historical) | Generated from the vault |
 | `docs/test-plan.md`, `docs/phase2-pin-guide.md`, `docs/wiring-setup.md` | Superseded by the step pages, kept for history | Generated from the vault |
+| `docs/pin-measurement-plan.md` | How to measure each 36-pin contact (continuity, then power-on), best-guess pinout | Generated from the vault |
 | `hardware/pinout.md` | 36-pin cable map (fill-in) | Generated from the vault |
 | `data/calibration/` | Recovered Mitutoyo calibration and compensation files | Here |
 | `firmware/`, `software/`, `logs/` | Firmware notes, software, raw test data | Here |
